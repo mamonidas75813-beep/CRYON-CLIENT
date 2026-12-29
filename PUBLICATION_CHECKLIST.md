@@ -1,5 +1,5 @@
 # Publication / signing readiness — BLOCKED until reviewed
-The supplied staging kit preserves v0.11.31 functionality, the 42 exact Fabric preview JARs, and wallpaper. Do not treat an unsigned archive or a source ZIP as proof of code-signing eligibility.
+The supplied staging kit preserves v0.11.32 functionality, the 42 exact Fabric preview JARs, and wallpaper. Do not treat an unsigned archive or a source ZIP as proof of code-signing eligibility.
 
 Before making the repositories public:
 - [ ] Verify you control the copyright or have redistribution permission for the user-supplied Winter Fox video (Wallsflow attribution in prior filename), partner artwork, the supplied winter cabin WebP, official Minecraft art/Steve skin and other projects' loader marks. If permission is not clear, replace those assets with original/licensed alternatives before any public push. Preserve license and attribution notices. The bundled ZIP is for private staging.

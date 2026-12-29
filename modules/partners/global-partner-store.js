@@ -17,7 +17,11 @@ export function validateGlobalPartners(records) {
   for (const row of records) {
     if (!row || typeof row !== 'object' || Array.isArray(row) || ['id','name','address'].some(key => typeof row[key] !== 'string') || (row.description != null && (typeof row.description !== 'string' || row.description.length > 300))) throw new Error('Invalid partner record.');
   }
-  return loadPartners(records, '');
+  const entries = loadPartners(records, '');
+  if (entries.some(item => item.address === 'play.solvanemc.fun')) {
+    throw Error('Retired partner feed. Use the updated partner list.');
+  }
+  return entries;
 }
 async function atomicWrite(file, bytes) {
   await fs.mkdir(path.dirname(file), { recursive: true });
@@ -34,6 +38,7 @@ export class GlobalPartnerStore {
   }
   async initialize() {
     this.partners = validateGlobalPartners(JSON.parse(await fs.readFile(this.seedFile, 'utf8')));
+    this.seedImages = new Set(this.partners.flatMap(p=>[p.logo,p.icon,p.banner]).filter(Boolean));
     try {
       const config = JSON.parse(await fs.readFile(this.sourceFile, 'utf8'));
       if (typeof config.url !== 'string') throw new Error('url must be a string');
@@ -88,6 +93,10 @@ export class GlobalPartnerStore {
   }
   async imageBytes(filename) {
     if (!filename || !/^[a-zA-Z0-9_-]+\.png$/i.test(filename) || !this.partners.some(p => p.logo === filename || p.icon === filename || p.banner === filename)) return null;
+    if (this.activeRemote && this.seedImages?.has(filename) && !this.networkOk) {
+      const bytes = await fs.readFile(path.join(this.bundledAssets,filename)).catch(()=>null);
+      if(bytes && bytes.length <= IMAGE_LIMIT && validPng(bytes))return bytes;
+    }
     if (!this.activeRemote) {
       try { const bytes = await fs.readFile(path.join(this.bundledAssets, filename)); return bytes.length <= IMAGE_LIMIT && validPng(bytes) ? bytes : null; } catch { return null; }
     }
@@ -108,16 +117,17 @@ export class GlobalPartnerStore {
   async bannerFile(filename) {
     if(!bannerType(filename)||!this.partners.some(p=>p.banner===filename))return null;
     const file=path.join(this.activeRemote?path.join(this.cacheDir,'images'):this.bundledAssets,filename);
-    const inspect=async()=>{
+    const inspect=async(candidate=file)=>{
       try {
-        const stat=await fs.lstat(file);
+        const stat=await fs.lstat(candidate);
         if(!stat.isFile()||stat.size>BANNER_LIMIT)return null;
-        const handle=await fs.open(file,'r');
-        try {const head=Buffer.alloc(Math.min(64,stat.size));await handle.read(head,0,head.length,0);return validBannerHeader(filename,head,stat.size)?{file,size:stat.size}:null;}
+        const handle=await fs.open(candidate,'r');
+        try {const head=Buffer.alloc(Math.min(64,stat.size));await handle.read(head,0,head.length,0);return validBannerHeader(filename,head,stat.size)?{file:candidate,size:stat.size}:null;}
         finally {await handle.close();}
       }catch{return null;}
     };
     const cached=await inspect();if(cached)return cached;
+    if(this.activeRemote && this.seedImages?.has(filename) && !this.networkOk)return inspect(path.join(this.bundledAssets,filename));
     if(!this.activeRemote||!this.networkOk)return null;
     if(this.bannerJobs.has(filename))return this.bannerJobs.get(filename);
     const job=(async()=>{

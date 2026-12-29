@@ -14,7 +14,7 @@ const token=crypto.randomBytes(32).toString('hex'),port=43831,origin='http://127
 const offline=path.join(temp,'offline.mjs');
 await fs.writeFile(offline,"globalThis.fetch=async u=>{if(String(u).includes('api.modrinth.com'))return Response.json([]);throw Error('Offline integration test');};");
 const eml=await import(pathToFileURL(path.join(backend,'node_modules/eml-lib/index.js')).href);
-await fs.appendFile(offline,"\nimport {Launcher} from "+JSON.stringify(pathToFileURL(path.join(backend,'node_modules/eml-lib/index.js')).href)+";Launcher.prototype.launch=async function(){throw Error('Test stop before game downloads')};");
+await fs.appendFile(offline,"\nimport {Launcher} from "+JSON.stringify(pathToFileURL(path.join(backend,'node_modules/eml-lib/index.js')).href)+";Launcher.prototype.launch=async function(){throw Error('Test stop before game downloads '+this.config.minecraft.args.join(' '))};");
 const {instanceEngine}=await import('../modules/launcher/instance-engine.js');
 const expected=path.join(temp,'instances','.my_profile');
 const TestEngine=instanceEngine(eml.Launcher,expected);
@@ -53,7 +53,22 @@ try{
  assert.equal((await rpc('mods:list')).length,0);
  await rpc('auth:offline-login','SecondTest');
  assert.equal((await rpc('auth:select',account.id)).username,'CryonTest');
- await assert.rejects(rpc('launcher:launch',{profileId:profile.profile.id}),/Test stop before game downloads/);
+ const {partners}=await rpc('partner-servers:list');
+ assert.deepEqual(partners.map(p=>p.address),['play.elitesmp.fun','play.bloommc.fun']);
+ const {inspectMinecraftServerList}=await import('../modules/partners/partner-servers.js');
+ for (const partner of partners) {
+   assert.ok(partner.logoUrl.startsWith('data:image/png;base64,'));
+   const banner=await fetch(partner.bannerUrl);
+   assert.equal(banner.status,200);
+   assert.equal(banner.headers.get('content-type'),'image/webp');
+   await banner.arrayBuffer();
+   await assert.rejects(rpc('launcher:launch',{profileId:profile.profile.id,partnerServerId:partner.id}),
+     err=>err.message.includes('Test stop before game downloads --quickPlayMultiplayer '+partner.address+' '));
+   const saved=inspectMinecraftServerList(await fs.readFile(path.join(profile.folder,'servers.dat')));
+   assert.deepEqual(saved.map(p=>p.name),['§6★ §fEliteMC','§6★ §fBloomMC']);
+   assert.ok(saved.every(p=>p.icon));
+ }
+ console.log('PASS: partner artwork, direct launch arguments and two gold-star pins.');
  const jars=await fs.readdir(path.join(profile.folder,'mods'));
  console.log('PASS: first Play installs bundled mods before game download.');
  assert.ok(jars.some(x=>x.startsWith('CryonHUD')));

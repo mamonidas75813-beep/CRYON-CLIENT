@@ -13,7 +13,7 @@ jobs:
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       RELEASE_REPO: ${{ vars.RELEASE_REPOSITORY || github.repository }}
-      PARTNER_REPO: ${{ vars.PARTNER_REPOSITORY || format('{0}/CRYON-PARTNERS', github.repository_owner) }}
+      PARTNER_REPO: ${{ vars.PARTNER_REPOSITORY || github.repository }}
       PARTNER_BRANCH: ${{ vars.PARTNER_BRANCH || 'main' }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:

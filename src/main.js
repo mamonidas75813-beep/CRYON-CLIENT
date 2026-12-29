@@ -725,8 +725,13 @@ function registerLauncherHandlers() {
       }
       for (const partner of [...partnerStore.partners].reverse()) {
         const bytes = await partnerStore.imageBytes(partner.icon || partner.logo);
-        const image = bytes ? nativeImage.createFromBuffer(bytes) : null;
-        const icon = image && !image.isEmpty() ? image.resize({ width: 64, height: 64 }).toPNG() : null;
+        let icon = null;
+        if (bytes && bytes.readUInt32BE(16) === 64 && bytes.readUInt32BE(20) === 64) {
+          icon = bytes;
+        } else if (bytes) {
+          const image = nativeImage.createFromBuffer(bytes);
+          if (!image.isEmpty()) icon = image.resize({ width: 64, height: 64 }).toPNG();
+        }
         const saved = await ensurePartnerServerInList(profileGameRoot, partner, icon);
         logLines.push(`Partner pinned: ${partner.name} (${partner.address}) · ${saved.path}`);
       }

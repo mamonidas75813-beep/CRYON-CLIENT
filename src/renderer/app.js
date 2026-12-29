@@ -3,7 +3,7 @@ import { CRYON_VERSIONS, getCryonBuild, isCryonLoaderBuildSupported } from '../.
 import { initializeChat } from './chat.js';
 import { createWallpaperController } from './wallpaper.js';
 import { drawPlayer } from './player-render.js';
-import { sortPartnerServersByLiveStatus } from '../../modules/partners/partner-ranking.js';
+import { comparePinned, sortPartnerServersByLiveStatus } from '../../modules/partners/partner-ranking.js';
 const api = window.nova;
 const launchDownload = createLaunchDownloadProgress();
 const $ = selector => document.querySelector(selector);
@@ -42,7 +42,7 @@ function renderPartnerServers() {
     const info = document.createElement('div'); info.className = 'partner-server-info';
     const titleRow = document.createElement('div'); titleRow.className = 'partner-server-title-row';
     const name = document.createElement('b'); name.textContent = server.name;
-    const star = document.createElement('span'); star.className = 'partner-server-star'; star.textContent = '★'; star.title = 'Featured partner'; titleRow.append(name, star);
+    const star = document.createElement('span'); star.className = 'partner-server-star'; star.textContent = '★'; star.title = 'Featured partner'; titleRow.append(star, name);
     const address = document.createElement('small'); address.className = 'partner-server-address'; address.textContent = server.address;
     const status = document.createElement('small'); status.className = 'partner-server-status';
     const ping = state.partnerServerStatus[server.id]; status.dataset.online = ping?.online ? 'true' : ping ? 'false' : 'unknown'; status.textContent = `● ${partnerStatusText(server)}`;
@@ -71,9 +71,16 @@ function makePartnerTile(server, isPartner, rank) {
   const shade=document.createElement('div');shade.className='network-shade';
   const identity=document.createElement('div');identity.className='network-identity';
   const logo=document.createElement('div');logo.className='network-logo';logo.textContent=server.name.slice(0,1).toUpperCase();
-  if(!videoBanner&&(server.iconUrl||server.logoUrl)){const img=document.createElement('img');img.src=server.iconUrl||server.logoUrl;img.alt='';img.onload=()=>{logo.textContent='';logo.append(img);};}
+  if(!videoBanner&&(server.iconUrl||server.logoUrl)){const img=document.createElement('img');img.src=server.logoUrl||server.iconUrl;img.alt='';img.onload=()=>{logo.textContent='';logo.append(img);};}
   const info=document.createElement('div');info.className='network-copy';
   const name=document.createElement('h2');name.textContent=server.name;
+  if(isPartner){
+    const star=document.createElement('span');
+    star.className='partner-server-star';
+    star.textContent='★ ';
+    star.setAttribute('aria-hidden','true');
+    name.prepend(star);
+  }
   const ping=state.partnerServerStatus[server.id];const count=document.createElement('span');count.className='network-status';count.dataset.online=ping?.online?'true':ping?'false':'unknown';count.textContent=ping?.online?new Intl.NumberFormat().format(ping.playersOnline)+' online':ping?'Offline':'Checking status';
   const address=document.createElement('small');address.textContent=server.address;
   info.append(name,count,address); if(!videoBanner)identity.append(logo); identity.append(info);
@@ -99,7 +106,7 @@ function renderPartnerDirectory() {
   let servers = (isPartnerTab ? state.partnerServers : state.communityServers)
     .filter(server => `${server.name} ${server.address}`.toLowerCase().includes(query));
   if ($('#partner-sort-toggle')?.dataset.sort === 'name') {
-    servers.sort((a, b) => a.name.localeCompare(b.name));
+    servers.sort((a, b) => (isPartnerTab && comparePinned(a,b)) || a.name.localeCompare(b.name));
   } else {
     servers = sortPartnerServersByLiveStatus(servers, state.partnerServerStatus);
   }
@@ -1628,7 +1635,7 @@ async function initialize() {
     const initial = await api.getState();
     state.gameBusy = Boolean(initial.launcherRunning); wallpaper.sync();
     state.settings = initial.settings; state.account = initial.account; state.accounts = initial.accounts || [];
-    setText('#app-version', `v${initial.appVersion || '0.11.31'}`);
+    setText('#app-version', `v${initial.appVersion || '0.11.32'}`);
     state.performance = state.settings.performance || PRESETS.balanced;
     state.selectedPreset = state.settings.performancePreset || 'balanced';
     

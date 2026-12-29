@@ -122,6 +122,9 @@ export async function ensurePartnerServerInList(gameDirectory, server, iconBuffe
   servers = servers.filter(entry => {
     const ip = entry?.ip?.value;
     if (typeof ip !== 'string') return true;
+    // Only remove the old launcher pin. Keep user-named entries at the same IP.
+    if (server.multiplayerName && entry.name?.value === '§6★ §fSolvane MC' &&
+        /^play\.solvanemc\.fun(?::25565)?$/i.test(ip)) return false;
     try { return parseMinecraftAddress(ip).address.toLowerCase() !== normalizedKey; } catch { return true; }
   });
   const entry = {

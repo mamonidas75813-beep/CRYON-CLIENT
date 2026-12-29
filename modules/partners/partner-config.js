@@ -1,3 +1,4 @@
+import { comparePinned } from './partner-ranking.js';
 import path from 'node:path';
 import { bannerType } from './banner-media.js';
 import { normalizeCommunityServer } from './partner-servers.js';
@@ -18,5 +19,5 @@ export function loadPartners(records, assetsDirectory) {
     const banner = record.banner || '';
     if (banner && !bannerType(banner)) throw new Error('Partner banner must be a safe PNG, JPG, GIF, WEBP, MP4 or WEBM filename.');
     return Object.freeze({ ...clean, description: String(record.description || ''), logo, icon, banner, iconPath: icon ? path.join(assetsDirectory, icon) : null, multiplayerName: `§6★ §f${clean.name}` });
-  }));
+  }).sort(comparePinned));
 }

@@ -766,3 +766,5 @@ body.first-profile .create-page-heading h1:before{content:"";display:inline-bloc
   background-position: center center !important;
   text-shadow: 0 1px 4px #000;
 }
+.partner-server-title-row .partner-server-star,
+#page-partners .network-copy .partner-server-star {color:#ffbf32;font-size:.9em;text-shadow:0 1px 3px #201000;}

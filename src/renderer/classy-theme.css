@@ -710,8 +710,8 @@ button:disabled { filter: saturate(.55); }
 .partner-directory-card:hover { transform:translateY(-2px); border-color:rgba(203,203,203,.3); box-shadow:0 18px 34px rgba(0,0,0,.24); }
 .partner-tile-hero { position:relative; display:grid; place-items:center; height:210px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 50% 15%,rgba(122,122,122,.42),transparent 50%),linear-gradient(145deg,#303030,#191919 62%,#1c1c1c); }
 .partner-tile-backdrop { position:absolute; inset:0; z-index:-1; opacity:.8; background:radial-gradient(circle at 18% 80%,rgba(118,118,118,.28),transparent 35%),radial-gradient(circle at 84% 18%,rgba(151,127,191,.18),transparent 30%),linear-gradient(145deg,rgba(255,255,255,.04),transparent 45%); }
-.partner-tile-hero.solvane-tile { background:radial-gradient(ellipse at 50% 48%,rgba(152,152,152,.3),transparent 52%),linear-gradient(135deg,#1e1e1e 0%,#373737 48%,#202020 100%); }
-.partner-tile-hero.solvane-tile:before { content:""; position:absolute; inset:-20%; z-index:-1; opacity:.38; background:repeating-linear-gradient(135deg,transparent 0 24px,rgba(222,222,222,.06) 25px 27px,transparent 28px 54px); transform:rotate(-8deg); }
+.partner-tile-hero.elite-tile { background:radial-gradient(ellipse at 50% 48%,rgba(152,152,152,.3),transparent 52%),linear-gradient(135deg,#1e1e1e 0%,#373737 48%,#202020 100%); }
+.partner-tile-hero.elite-tile:before { content:""; position:absolute; inset:-20%; z-index:-1; opacity:.38; background:repeating-linear-gradient(135deg,transparent 0 24px,rgba(222,222,222,.06) 25px 27px,transparent 28px 54px); transform:rotate(-8deg); }
 .partner-tile-emblem { width:92px; height:92px; display:grid; place-items:center; overflow:hidden; border:1px solid rgba(238,238,238,.18); border-radius:17px; background:rgba(8,8,8,.38); box-shadow:0 18px 34px rgba(0,0,0,.34); }
 .partner-tile-emblem img { width:100%; height:100%; object-fit:cover; }
 .partner-tile-emblem span { color:#eeeeee; font-size:34px; font-weight:850; letter-spacing:-2px; }
@@ -753,16 +753,16 @@ button:disabled { filter: saturate(.55); }
 .partner-directory-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:19px !important; }
 .partner-directory-card { border-radius:11px !important; background:#101010 !important; }
 .partner-tile-hero { height:235px !important; }
-.partner-tile-hero.solvane-tile {
+.partner-tile-hero.elite-tile {
   background:
     radial-gradient(ellipse at 50% 45%,rgba(183,183,183,.19),transparent 46%),
     linear-gradient(135deg,#1e1e1e 0%,#363636 48%,#1b1b1b 100%) !important;
 }
-.partner-tile-hero.solvane-tile .partner-tile-backdrop {
+.partner-tile-hero.elite-tile .partner-tile-backdrop {
   opacity:.72;
   background-image:
     linear-gradient(90deg,rgba(9,9,9,.45),rgba(13,13,13,.05),rgba(9,9,9,.45)),
-    url('../../assets/partner-servers/solvane-mc.png');
+    url('../../assets/partner-servers/elite.png');
   background-size:cover, min(78%, 360px) auto;
   background-repeat:no-repeat;
   background-position:center;

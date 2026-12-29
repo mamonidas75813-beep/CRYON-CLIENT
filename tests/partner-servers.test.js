@@ -113,3 +113,21 @@ test('server status ping uses the protocol-unknown handshake so current servers 
     assert.equal(result.version, 'Test Server 26.x');
   } finally { await new Promise(resolve => server.close(resolve)); }
 });
+
+test('EliteMC and BloomMC stay pinned, retiring only the old branded Solvane pin', async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'cryon-priority-'));
+ t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ const {loadPartners}=await import('../modules/partners/partner-config.js');
+ const rows=JSON.parse(await fs.readFile('configs/partners.json','utf8'));
+ const partners=loadPartners(rows.reverse(),'assets/partner-servers');
+ const sorted=sortPartnerServersByLiveStatus([...partners].reverse(),{'bloom-mc':{online:true,playersOnline:500},'elite-mc':{online:false}});
+ assert.deepEqual(sorted.map(p=>p.name),['EliteMC','BloomMC']);
+ await ensurePartnerServerInList(dir,{address:'play.solvanemc.fun',name:'§6★ §fSolvane MC'});
+ await ensurePartnerServerInList(dir,{address:'other.example.org',name:'My world'});
+ for(const p of [...partners].reverse())await ensurePartnerServerInList(dir,p);
+ const names=async()=>inspectMinecraftServerList(await fs.readFile(path.join(dir,'servers.dat'))).map(p=>p.name);
+ assert.deepEqual(await names(),['§6★ §fEliteMC','§6★ §fBloomMC','My world']);
+ await ensurePartnerServerInList(dir,{address:'play.solvanemc.fun',name:'My own saved server'});
+ for(const p of [...partners].reverse())await ensurePartnerServerInList(dir,p);
+ assert.deepEqual(await names(),['§6★ §fEliteMC','§6★ §fBloomMC','My own saved server','My world']);
+});
