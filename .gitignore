@@ -58,3 +58,8 @@ preview-dist/
 
 # Tauri preview build output
 tauri-preview-dist/
+
+# Private updater material and generated packages
+*.key.pub
+.cryon-signing/
+release-out/

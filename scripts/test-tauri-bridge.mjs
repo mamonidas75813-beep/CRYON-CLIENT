@@ -22,7 +22,7 @@ const engine=new TestEngine({root:'my_profile',minecraft:{version:'1.21.1',loade
 assert.equal(engine.config.root,expected);
 assert.ok(engine.config.java.absolutePath.startsWith(expected));
 for(const restart of [false,true]){
-const processChild=spawn(process.execPath,['--import',pathToFileURL(offline).href,path.join(backend,'src/main.js')],{cwd:backend,env:{...process.env,APPDATA:temp,CRYON_TAURI_TOKEN:token,CRYON_TAURI_PORT:String(port)},stdio:['pipe','pipe','pipe']});
+const processChild=spawn(process.execPath,['--import',pathToFileURL(offline).href,path.join(backend,'src/main.js')],{cwd:backend,env:{...process.env,APPDATA:temp,CRYON_UPDATE_BRIDGE:restart?'1':'0',CRYON_TAURI_TOKEN:token,CRYON_TAURI_PORT:String(port)},stdio:['pipe','pipe','pipe']});
 let logs='';processChild.stderr.on('data',b=>logs+=b.toString());const reader=createInterface({input:processChild.stdout});
 try{
  await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Startup timed out: '+logs)),30000);reader.on('line',line=>{if(line.startsWith('CRYON_CONTROL ')&&JSON.parse(line.slice(14)).type==='ready'){clearTimeout(timeout);resolve();}});processChild.once('exit',code=>{clearTimeout(timeout);reject(Error('Host exited '+code+': '+logs));});});
@@ -38,6 +38,12 @@ try{
  assert.equal((await fetch(prefix+'modules/launcher/cryon-builds.js')).status,200);
  assert.equal((await fetch(prefix+'src/main.js')).status,404);
  const state=await rpc('app:get-state');if(restart){
+   reader.on('line',line=>{
+     if(line.startsWith('CRYON_CONTROL ') && JSON.parse(line.slice(14)).type==='updater'){
+       processChild.stdin.write(JSON.stringify({type:'current'})+'\n');
+     }
+   });
+   assert.equal((await rpc('updates:check')).status,'current');
    assert.equal(state.account.username,'CryonTest');
    assert.equal(state.settings.profiles.length,1);
    assert.equal(state.settings.profiles[0].name,'Preview Test');

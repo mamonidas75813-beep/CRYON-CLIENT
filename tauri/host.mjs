@@ -1,4 +1,6 @@
 // Windows-only compatibility host. No Electron or browser engine is loaded here.
+import { createInterface } from 'node:readline';
+import { TauriAdapter } from '../modules/updates/tauri-adapter.js';
 import { EventEmitter } from 'node:events';
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -20,7 +22,9 @@ const prefix = '/'+token+'/';
 const handlers = new Map(), mediaHandlers = new Map(), clients = new Set();
 const rootPaths = { appData:path.join(dataRoot,'instances'), userData:path.join(dataRoot,'state') };
 const pkg = JSON.parse(await fs.readFile(path.join(ROOT,'package.json'),'utf8'));
-let server, quitting=false, windowInstance=null;
+let server, quitting=false, windowInstance=null, focused=true, activeCalls=0;
+const nativeUpdater=process.env.CRYON_UPDATE_BRIDGE==='1'
+  ? new TauriAdapter(action=>control('updater',{action})) : null;
 function control(type,fields={}) { process.stdout.write('CRYON_CONTROL '+JSON.stringify({type,...fields})+'\n'); }
 function rewrite(value){
   if(typeof value==='string')return value.replace(/^cryon-(wallpaper|partner):\/\/media\//,(_,kind)=>origin+prefix+'media/'+kind+'/');
@@ -31,6 +35,8 @@ function rewrite(value){
 export const ipcMain={handle(channel,fn){if(handlers.has(channel))throw new Error('Duplicate handler '+channel);handlers.set(channel,fn);}};
 export const protocol={registerSchemesAsPrivileged(){},handle(scheme,fn){mediaHandlers.set(scheme,fn);}};
 export const app=Object.assign(new EventEmitter(),{
+  nativeUpdater,
+  updateSafe(){return activeCalls===0;},
   closeDesktop(){control("window",{action:"exit"});},
   isPackaged:false,setName(){},getPath(name){if(!rootPaths[name])throw Error('Unknown app path');return rootPaths[name];},getVersion(){return pkg.version;},getAppPath(){return ROOT;},
   whenReady:async()=>{await Promise.all(Object.values(rootPaths).map(p=>fs.mkdir(p,{recursive:true})));},
@@ -88,6 +94,9 @@ async function requestHandler(req,res){
  const pathname=decodeURIComponent(new URL(req.url,origin).pathname.slice(prefix.length));
  if(pathname==='rpc'){
   if(req.method!=='POST'||req.headers.origin!==origin||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return json(res,403,{error:'Denied'});
+  if(nativeUpdater?.installing)return json(res,409,{error:'Installing launcher update'});
+  activeCalls++;
+  res.once('close',()=>{activeCalls--;});
   const {channel,args}=await readBody(req);
   if(typeof channel!=='string'||!Array.isArray(args)||args.length>16)return json(res,400,{error:'Invalid request'});
   if(channel==='auth:login')return json(res,409,{error:'Microsoft sign-in is unavailable in this build. Use the existing Electron launcher for purchased accounts.'});
@@ -120,9 +129,19 @@ async function requestHandler(req,res){
 export class BrowserWindow extends EventEmitter{
  constructor(){super();windowInstance=this;this.webContents=Object.assign(new EventEmitter(),{setWindowOpenHandler(){},openDevTools(){},send(channel,payload){const event='data: '+JSON.stringify({channel,payload:rewrite(payload)})+'\n\n';for(const c of clients){if(c.writableLength>2*1024*1024){c.end();clients.delete(c);}else c.write(event);}}});}
  static getAllWindows(){return windowInstance?[windowInstance]:[];}
- isDestroyed(){return false;} isFocused(){return true;} isMinimized(){return false;}setTitleBarOverlay(){}
+ isDestroyed(){return false;} isFocused(){return focused;} isMinimized(){return false;}setTitleBarOverlay(){}
  show(){control('window',{action:'show'});}hide(){control('window',{action:'hide'});}focus(){control('window',{action:'focus'});}
  async loadFile(){server=http.createServer((req,res)=>requestHandler(req,res).catch(e=>{if(!res.headersSent)json(res,500,{error:String(e.message||e).slice(0,1000)});else res.destroy();}));server.requestTimeout=0;await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});control('ready',{url:origin+prefix+'src/renderer/index.html'});}
 }
-process.stdin.setEncoding('utf8');process.stdin.on('data',x=>{if(x.trim()==='quit')app.quit();});process.stdin.on('end',()=>app.quit());process.stdin.resume();
+const commands=createInterface({input:process.stdin,crlfDelay:Infinity});
+commands.on('line',line=>{
+  if(line==='quit')return app.quit();
+  try {
+    const event=JSON.parse(line);
+    if(event.type==='focus')focused=event.focused!==false;
+    else nativeUpdater?.receive(event);
+  } catch { /* ignore malformed host events */ }
+});
+commands.on('close',()=>app.quit());
+
 const heart=setInterval(()=>{for(const c of clients)c.write(': heartbeat\n\n');},15000);heart.unref();

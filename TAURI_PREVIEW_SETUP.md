@@ -1,6 +1,7 @@
-# CRYON CLIENT 0.11.32 — Tauri preview
+# CRYON CLIENT 0.11.33 — Tauri preview
 
-This complete source distribution includes CRYON-CLIENT v0.11.32 and the additive Tauri preview files. It does not replace the Electron launcher, stable build workflows, or update feed. No prebuilt EXE is included. For initial upload to a new repository use START_HERE_NEW_REPOSITORY.md.
+For automatic updates use AUTOUPDATE.md and the Publish auto-update workflow. These instructions below are for the separate preview.
+This complete source distribution includes CRYON-CLIENT v0.11.33 and the additive Tauri preview files. It does not replace the Electron launcher, stable build workflows, or update feed. No prebuilt EXE is included. For initial upload to a new repository use START_HERE_NEW_REPOSITORY.md.
 
 ## Build the Windows preview
 

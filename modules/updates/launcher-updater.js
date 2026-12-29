@@ -1,4 +1,4 @@
-// The installer and feed are handled by electron-updater (NSIS, HTTPS, SHA-512).
+// Electron and Tauri adapters both deliver verified installers to the shared status UI.
 // Never download or execute raw JavaScript from the partner feed.
 export class LauncherUpdater {
   constructor({ updater, enabled, onState = () => {}, canRestart = () => true, canAutoRestart = () => false, now = Date.now, version }) {

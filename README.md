@@ -1,6 +1,6 @@
-# CRYON CLIENT 0.11.32 — Obsidian Edition
+# CRYON CLIENT 0.11.33 — Obsidian Edition
 
-> Windows Tauri preview is unsigned. Microsoft sign-in and automatic updates are unavailable in this preview. See [Tauri setup](TAURI_PREVIEW_SETUP.md) and [publication checklist](PUBLICATION_CHECKLIST.md) before sharing. The feature list below also covers Electron.
+> For automatic updates follow [AUTOUPDATE.md](AUTOUPDATE.md). Only the Publish auto-update workflow enables the signed updater. The Windows preview stays unsigned. Microsoft sign-in remains unavailable on Tauri.
 
 An independent Windows x64 Minecraft Java launcher and local server manager. Original CRYON interface, with transparent panels and natural scenery. Not affiliated with Mojang, Microsoft, Skillora, or SignPath.
 

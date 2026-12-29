@@ -1470,8 +1470,12 @@ async function registerUpdateHandlers() {
       if (!updater) throw new Error('Updater unavailable');
     }
   } catch (error) { enabled = false; console.warn('[CRYON updater]', error.message); }
+  if (app.nativeUpdater) {
+    updater = app.nativeUpdater;
+    enabled = true;
+  }
   launcherUpdater = new LauncherUpdater({ updater, enabled, version: app.getVersion(),
-    canAutoRestart: () => Boolean(mainWindow && !mainWindow.isDestroyed() && (!mainWindow.isFocused() || mainWindow.isMinimized())),
+    canAutoRestart: () => (app.updateSafe?.() ?? true) && Boolean(mainWindow && !mainWindow.isDestroyed() && (!mainWindow.isFocused() || mainWindow.isMinimized())),
     canRestart: () => !launcherRunning && !profileCreating && runningServerProcesses.size === 0 && !(playitProcess && playitProcess.exitCode === null),
     onState: value => send('updates:state', value) });
   ipcMain.handle('updates:get-state', () => launcherUpdater.snapshot());
