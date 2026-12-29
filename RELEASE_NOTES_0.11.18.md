@@ -1,0 +1,5 @@
+# CRYON CLIENT v0.11.18
+- Chat automatically signs into a local account-bound P2P identity with your current Minecraft username; no second username entry or registration. Per-account signing keys, messages, friend lists, and queues remain independent. Switching closes prior peer connections. The legacy manually registered identity data is preserved separately but not imported automatically, to avoid assigning its private conversations to the wrong account.
+- P2P peers still exchange connection codes. The Minecraft display name is not cryptographic proof of a Microsoft account to remote peers. No paid chat server is needed; connectivity and delivery depend on peer availability.
+- Partner page removes extra manager/status/launch-profile bars and count. Joins use the selected launcher profile; Manage on GitHub, feed URL and detailed sync errors are under Settings > Partner Feed. Compact refresh remains. Feed polling stays enabled.
+- The configured remote feed must exist publicly at its configured path. This update does not publish or repair a separate GitHub repository.

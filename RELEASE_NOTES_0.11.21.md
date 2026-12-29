@@ -1,0 +1,5 @@
+# Cryon Client 0.11.21 — Windows testing preview
+- Cryon edition adds the seven exact supplied Fabric 26.x builds: 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1. Existing 14 releases remain. Total: 42 matching HUD/Menu JARs. 26.x requires Java 25 and Fabric Loader >=0.20.1.
+- Play button displays measured aggregate Minecraft download percentage and horizontal fill; unknown totals use an indeterminate animation. Preparation, loader installation, game startup, Stop Game and session timer remain separate states. Console stays behind the console button.
+- Existing GitHub unsigned preview and gated SignPath signing workflow are retained. Signing approval and public-distribution review are still required. No signed installer issued here.
+- Mod archive checksums and exact loader metadata verified; the upstream preview mod builds have not been tested in live Minecraft. Time Changer and Hitboxes remain disabled in 26.x. Review original supplied README in mod-source-reference/26.x before testing.

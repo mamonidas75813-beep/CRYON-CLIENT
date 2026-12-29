@@ -1,0 +1,3 @@
+Module and UI icons: Lucide v1.8.0 (https://lucide.dev, https://github.com/lucide-icons/lucide).
+Original vector path data from the installed Lucide package; rasterized at 96 px, white stroke, transparent background. See LUCIDE-LICENSE.txt; original vector assets and per-module mapping are in the source archive.
+Cryon C mark: user's existing official logo, reused from CryonMenu, which already converted the supplied image into a transparent texture. No new replacement logo was drawn.

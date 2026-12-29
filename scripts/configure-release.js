@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const [repository, branch = 'main', partnerRepository = repository, partnerBranch = branch] = process.argv.slice(2);
+if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository || '') || repository.split('/').some(x => ['.', '..'].includes(x))) throw new Error('Usage: npm run configure:release -- OWNER/RELEASE_REPO [branch] [OWNER/PARTNER_REPO] [partner branch]');
+if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(partnerRepository || '') || partnerRepository.split('/').some(x => ['.', '..'].includes(x))) throw new Error('Invalid partner source repository.');
+if (![branch,partnerBranch].every(value => /^[A-Za-z0-9_.\/-]+$/.test(value) && !value.includes('..'))) throw new Error('Invalid branch name.');
+const [owner, repo] = repository.split('/');
+const configFile = path.join(root, 'electron-builder.nsis.yml');
+const config = (await fs.readFile(configFile, 'utf8')).split('# CRYON RELEASE PROVIDER (generated)')[0].trimEnd();
+await fs.writeFile(configFile, `${config}\n# CRYON RELEASE PROVIDER (generated)\npublish:\n  provider: github\n  owner: '${owner}'\n  repo: '${repo}'\n  private: false\n`);
+await fs.writeFile(path.join(root, 'configs/update-source.json'), JSON.stringify({ repository, ...(process.env.SIGNER ? { publisherName: process.env.SIGNER } : {}) }, null, 2) + '\n');
+const partnerFile = path.join(root, 'configs/partner-source.json');
+const partner = JSON.parse(await fs.readFile(partnerFile, 'utf8'));
+await fs.writeFile(partnerFile, JSON.stringify({ url: `https://raw.githubusercontent.com/${partnerRepository}/${partnerBranch}/partner-feed/partners.json` }, null, 2) + '\n');
+console.log(`Configured release feed: ${repository}; partner source: ${partnerRepository}.`);

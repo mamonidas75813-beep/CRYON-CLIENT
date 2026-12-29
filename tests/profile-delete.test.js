@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { normalizeProfile } from '../modules/launcher/profiles.js';
+import { sanitizeSettings } from '../modules/settings/settings.js';
+import { checkedProfileFolder, ensureNewProfileFolder, deleteProfileWorkspace } from '../modules/launcher/profile-delete.js';
+import { getGameInstancePath } from '../modules/launcher/paths.js';
+import { installBundledCryonMods } from '../modules/mods/cryon-bundled.js';
+test('delete whole selected instance, leave sibling, recreate same version and reinstall starter mods',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'cryon-delete-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const profile=normalizeProfile({name:'1.21.1-Cryon',version:'1.21.1',loader:'fabric',category:'cryon'});
+ const other=normalizeProfile({name:'Other',version:'1.21.1',loader:'fabric'});
+ let settings=sanitizeSettings({gameDirectory:root,profiles:[profile,other],activeProfileId:profile.id});
+ const runtime=await ensureNewProfileFolder({...settings,profiles:[other]},profile,root);
+ await installBundledCryonMods(settings,path.resolve('assets/starter-mods/cryon'));
+ await fs.mkdir(path.join(runtime.folder,'saves','World'),{recursive:true});
+ await fs.writeFile(path.join(runtime.folder,'saves','World','level.dat'),'world');
+ await fs.mkdir(path.join(root,'.other','mods'),{recursive:true});
+ await fs.writeFile(path.join(root,'.other','mods','keep.jar'),'keep');
+ const original=await fs.readdir(path.join(runtime.folder,'mods'));assert.ok(original.some(n=>n.endsWith('.jar')));
+ await deleteProfileWorkspace(settings,profile,root,async()=>{settings=sanitizeSettings({...settings,profiles:[other],activeProfileId:other.id});});
+ await assert.rejects(fs.stat(runtime.folder),{code:'ENOENT'});
+ assert.equal(await fs.readFile(path.join(root,'.other','mods','keep.jar'),'utf8'),'keep');
+ const fresh=normalizeProfile({name:profile.name,version:profile.version,loader:profile.loader,category:profile.category});
+ await ensureNewProfileFolder(settings,fresh,root);
+ settings=sanitizeSettings({...settings,profiles:[other,fresh],activeProfileId:fresh.id});
+ const result=await installBundledCryonMods(settings,path.resolve('assets/starter-mods/cryon'));
+ assert.ok(result.installed>0);
+ assert.ok((await fs.readdir(path.join(runtime.folder,'mods'))).some(n=>n.endsWith('.jar')));
+});
+test('deletion protects shared, reserved, link and foreign directories and restores on save failure',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'cryon-safe-delete-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const profile=normalizeProfile({name:'Test instance',version:'1.21.1',loader:'fabric'});
+ const settings={gameDirectory:root,profiles:[profile],activeProfileId:profile.id};
+ const folder=getGameInstancePath(settings);await fs.mkdir(folder);await fs.writeFile(path.join(folder,'private.txt'),'keep');
+ await assert.rejects(checkedProfileFolder(settings,profile,root),/does not look/);
+ await fs.mkdir(path.join(folder,'mods'));
+ await assert.rejects(deleteProfileWorkspace(settings,profile,root,async()=>{throw new Error('save failed');}),/save failed/);
+ assert.equal(await fs.readFile(path.join(folder,'private.txt'),'utf8'),'keep');
+ const alias={...profile,id:'alias-12345'};await assert.rejects(checkedProfileFolder({...settings,profiles:[profile,alias]},profile,root),/shared/);
+ const special={...profile,instanceName:'minecraft'};await assert.rejects(checkedProfileFolder({...settings,profiles:[special]},special,root),/Protected/);
+ const link={...profile,instanceName:'link'};await fs.symlink(folder,path.join(root,'.link'),'junction');await assert.rejects(checkedProfileFolder({...settings,profiles:[link]},link,root),/link/);
+});
+test('last profile deletion persists empty state and never uses fallback game root',()=>{
+ const settings=sanitizeSettings({profiles:[],activeProfileId:null});
+ assert.deepEqual(settings.profiles,[]);assert.equal(settings.activeProfileId,null);
+ assert.deepEqual(sanitizeSettings(settings).profiles,[]);
+ assert.throws(()=>getGameInstancePath(settings),/Create or select/);
+});
+
+import { clearProfileMods } from '../modules/launcher/profile-delete.js';
+import { installDefaultFabricPerformanceMods } from '../modules/mods/modrinth.js';
+test('Clear mods preserves the profile, game, worlds, other mods folders and prevents retries',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'cryon-mod-only-'));
+ t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const profile=normalizeProfile({name:'Keep me',version:'1.21.1',loader:'fabric'});
+ const other=normalizeProfile({name:'Other',version:'1.21.1',loader:'fabric'});
+ const settings=sanitizeSettings({gameDirectory:root,profiles:[profile,other],activeProfileId:profile.id});
+ const dir=getGameInstancePath(settings);
+ const sibling=getGameInstancePath({...settings,activeProfileId:other.id});
+ const keep=['saves/World/level.dat','versions/1.21.1/game.jar','mods/note.txt','mods/nested/mod.jar','options.txt','config/test.json'];
+ for(const name of keep.concat(['mods/mod.jar','mods/disabled.jar.disabled'])){
+   const file=path.join(dir,name);
+   await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,'sample');
+ }
+ await fs.mkdir(path.join(sibling,'mods'),{recursive:true});
+ await fs.writeFile(path.join(sibling,'mods/other.jar'),'other');
+ await fs.writeFile(path.join(dir,'.cryon-profile.json'),JSON.stringify(profile));
+ await fs.writeFile(path.join(dir,'mods/.nova-mods.json'),JSON.stringify({'mod.jar':{},'disabled.jar':{}}));
+ await fs.writeFile(path.join(dir,'.cryon-bundled-mods-attempted'),JSON.stringify({pending:['cryonhud','cryonmenu']}));
+ assert.equal(await clearProfileMods(settings,profile,root),2);
+ assert.equal(await clearProfileMods(settings,profile,root),0);
+ assert.equal((await installBundledCryonMods(settings,path.resolve('assets/starter-mods/cryon'),{retry:true})).alreadyAttempted,true);
+ assert.equal((await installDefaultFabricPerformanceMods(settings,{retry:true})).alreadyAttempted,true);
+ for(const name of keep)assert.equal(await fs.readFile(path.join(dir,name),'utf8'),'sample');
+ assert.equal(await fs.readFile(path.join(sibling,'mods/other.jar'),'utf8'),'other');
+ assert.deepEqual(await fs.readdir(path.join(dir,'mods')).then(a=>a.sort()),['.nova-mods.json','nested','note.txt']);
+ assert.deepEqual(JSON.parse(await fs.readFile(path.join(dir,'mods/.nova-mods.json'))),{});
+ assert.equal(settings.activeProfileId,profile.id);
+ await fs.rename(path.join(dir,'mods'),path.join(dir,'saved'));
+ await fs.symlink(path.join(sibling,'mods'),path.join(dir,'mods'),'junction');
+ await assert.rejects(clearProfileMods(settings,profile,root),/Unsafe mods/);
+ assert.equal(await fs.readFile(path.join(sibling,'mods/other.jar'),'utf8'),'other');
+});

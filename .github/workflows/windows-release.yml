@@ -1,0 +1,149 @@
+name: Windows signed release (SignPath)
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*', '!v*-*']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: signed-windows-release
+  cancel-in-progress: false
+jobs:
+  build-sign:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      RELEASE_REPO: ${{ vars.RELEASE_REPOSITORY || github.repository }}
+      SOURCE_REPO: ${{ github.repository }}
+      PARTNER_REPO: ${{ vars.PARTNER_REPOSITORY || format('{0}/CRYON-PARTNERS', github.repository_owner) }}
+      PARTNER_BRANCH: ${{ vars.PARTNER_BRANCH || 'main' }}
+      PUBLIC_RELEASE_REVIEWED: ${{ vars.PUBLIC_RELEASE_REVIEWED }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      SIGNER: ${{ vars.SIGNPATH_PUBLISHER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Validate release configuration
+        run: |
+          $version = node -p "require('./package.json').version"
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Stable version required' }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw 'Tag must match package version' }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            git merge-base --is-ancestor HEAD "origin/$env:DEFAULT_BRANCH"
+            if ($LASTEXITCODE -ne 0) { throw 'Tag must reference a commit on the reviewed default branch' }
+          } elseif ($env:GITHUB_REF_NAME -ne $env:DEFAULT_BRANCH) { throw 'Signing dispatch must use the reviewed default branch' }
+          if ($env:PUBLIC_RELEASE_REVIEWED -ne 'true') { throw 'Complete PUBLICATION_CHECKLIST.md and set PUBLIC_RELEASE_REVIEWED=true only after rights, source and Windows testing review.' }
+          if ([string]::IsNullOrWhiteSpace($env:SIGNER)) { throw 'Set SIGNPATH_PUBLISHER_NAME after approval' }
+          node scripts/configure-release.js "$env:RELEASE_REPO" "$env:DEFAULT_BRANCH" "$env:PARTNER_REPO" "$env:PARTNER_BRANCH"
+          if ($LASTEXITCODE -ne 0) { throw 'Invalid feed configuration' }
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run check:partners
+      - name: Package app prior to signing
+        run: |
+          npx electron-builder --win --dir --x64 --config electron-builder.nsis.yml --publish never "-c.win.signtoolOptions.publisherName=$env:SIGNER" "-c.win.signExecutable=false"
+          if ($LASTEXITCODE -ne 0) { throw 'Package failed' }
+          New-Item -ItemType Directory -Force unsigned-app | Out-Null
+          Copy-Item 'build-output/installer/win-unpacked/CRYON CLIENT.exe' unsigned-app/
+      - uses: actions/upload-artifact@v4
+        id: unsigned_app
+        with:
+          name: unsigned-launcher
+          path: unsigned-app/CRYON CLIENT.exe
+          if-no-files-found: error
+      - name: Sign launcher executable
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_APP_ARTIFACT_SLUG }}
+          github-artifact-id: ${{ steps.unsigned_app.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 2700
+          output-artifact-directory: signed-app
+      - name: Verify app signature and create installer
+        run: |
+          $app = Get-ChildItem signed-app -Recurse -File -Filter 'CRYON CLIENT.exe'
+          if (@($app).Count -ne 1) { throw 'Expected exactly one signed app' }
+          $sig = Get-AuthenticodeSignature $app.FullName
+          if ($sig.Status -ne 'Valid' -or ($sig.SignerCertificate.Subject -ne $env:SIGNER -and $sig.SignerCertificate.GetNameInfo('SimpleName',$false) -ne $env:SIGNER)) { throw 'Invalid or mismatched app signature' }
+          Copy-Item $app.FullName 'build-output/installer/win-unpacked/CRYON CLIENT.exe' -Force
+          # Ensure the installed updater pins the approved publisher and public repository.
+          $feed = $env:RELEASE_REPO.Split('/')
+          $metadata = @{provider='github'; owner=$feed[0]; repo=$feed[1]; private=$false; publisherName=@($env:SIGNER); updaterCacheDirName='cryon-client-updater'} | ConvertTo-Json -Depth 5
+          [IO.File]::WriteAllText((Join-Path (Get-Location) 'build-output/installer/win-unpacked/resources/app-update.yml'),$metadata,[Text.UTF8Encoding]::new($false))
+          npx electron-builder --win nsis --x64 --prepackaged build-output/installer/win-unpacked --config electron-builder.nsis.yml --publish never "-c.win.signtoolOptions.publisherName=$env:SIGNER" "-c.win.signExecutable=false"
+          if ($LASTEXITCODE -ne 0) { throw 'Installer packaging failed' }
+          $pinned = Get-Content 'build-output/installer/win-unpacked/resources/app-update.yml' -Raw | ConvertFrom-Json
+          if ($pinned.owner -ne $feed[0] -or $pinned.repo -ne $feed[1] -or @($pinned.publisherName).Count -ne 1 -or $pinned.publisherName[0] -ne $env:SIGNER) { throw 'Updater metadata changed during packaging' }
+          if ((Get-AuthenticodeSignature 'build-output/installer/win-unpacked/CRYON CLIENT.exe').Status -ne 'Valid') { throw 'App signature changed during packaging' }
+          $version = node -p "require('./package.json').version"
+          New-Item -ItemType Directory -Force unsigned-setup | Out-Null
+          Copy-Item "build-output/installer/CRYON-CLIENT-Setup-$version.exe" unsigned-setup/
+      - uses: actions/upload-artifact@v4
+        id: unsigned_setup
+        with:
+          name: unsigned-setup
+          path: unsigned-setup/*.exe
+          if-no-files-found: error
+      - name: Sign installer
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_SETUP_ARTIFACT_SLUG }}
+          github-artifact-id: ${{ steps.unsigned_setup.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 2700
+          output-artifact-directory: signed-setup
+      - name: Verify final installer and regenerate update hash
+        run: |
+          $version = node -p "require('./package.json').version"
+          $setup = Get-ChildItem signed-setup -Recurse -File -Filter "CRYON-CLIENT-Setup-$version.exe"
+          if (@($setup).Count -ne 1) { throw 'Expected exactly one signed installer' }
+          $sig = Get-AuthenticodeSignature $setup.FullName
+          if ($sig.Status -ne 'Valid' -or ($sig.SignerCertificate.Subject -ne $env:SIGNER -and $sig.SignerCertificate.GetNameInfo('SimpleName',$false) -ne $env:SIGNER)) { throw 'Invalid or mismatched installer signature' }
+          New-Item -ItemType Directory -Force signed-release | Out-Null
+          Copy-Item $setup.FullName signed-release/
+          node scripts/release-metadata.js "signed-release/CRYON-CLIENT-Setup-$version.exe" $version
+          if ($LASTEXITCODE -ne 0) { throw 'Metadata generation failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-release
+          path: signed-release/
+          if-no-files-found: error
+  publish:
+    needs: build-sign
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_REPO: ${{ vars.RELEASE_REPOSITORY || github.repository }}
+      GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-release
+          path: signed-release
+      - name: Create verified stable release draft
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $exe = "signed-release/CRYON-CLIENT-Setup-$version.exe"
+          if (!(Test-Path $exe) -or !(Test-Path 'signed-release/latest.yml')) { throw 'Missing verified release artifacts' }
+          gh release create $env:GITHUB_REF_NAME $exe signed-release/latest.yml --repo $env:RELEASE_REPO --draft --title "CRYON CLIENT $version" --notes "Verified signed CRYON CLIENT release. Review release notes and Code signing policy before publishing."
+          if ($LASTEXITCODE -ne 0) { throw 'Draft creation failed; do not overwrite existing release' }
+          Write-Host 'Draft created. Review and publish manually after testing the signed installer.'

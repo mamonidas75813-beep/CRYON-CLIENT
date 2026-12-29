@@ -1,0 +1,9 @@
+# Third-party material
+The MIT license covers original CRYON source code only. Minecraft name, original artwork and Steve skin are Mojang/Microsoft material. The bundled Steve PNG is sourced from https://assets.mojang.com/SkinTemplates/steve.png. Official version artwork is identified in the artwork manifest and subject to its own rights. See https://www.minecraft.net/en-us/usage-guidelines; obtain appropriate redistribution rights or replace externally sourced assets before public distribution. The launcher is independent and not an official Minecraft product. Server and mod branding belongs to its respective owners.
+Electron, Chromium, electron-builder, electron-updater, eml-lib and other dependencies are separately licensed; see their installed package licenses and Electron distribution notices. Partner artwork must be supplied with permission. Generated CRYON backgrounds and branding are separate from Minecraft official materials.
+
+## Animated wallpaper (v0.11.10)
+The bundled `assets/backgrounds/cryon-winter-fox.webm` is an audio-free transcode of the user-supplied `minecraft-christmas-fox-wallsflow-com.mp4`. The filename refers to Wallsflow; ownership and redistribution license were not independently verified. Obtain appropriate redistribution permission before publishing the bundled video.
+
+## CryonHUD and CryonMenu (v0.11.22)
+The 42 exact preview JARs were supplied by the project requester; source references and port utilities are in mod-source-reference. The supplied metadata had no explicit mod license. The launcher license does not automatically grant rights to third-party material or these builds. Confirm applicable open-source licensing and source-to-binary reproducibility before public release. No Windows/Minecraft runtime validation or SignPath approval is implied by checksums.

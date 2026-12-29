@@ -1,0 +1,2602 @@
+{
+  "entries": [
+    {
+      "version": "26.4.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4.1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4.1-rc-4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4.1rc4540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4.1-rc-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4.1rc3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4.1-rc-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4.1rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/header540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-rc-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-rc-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-pre-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-pre-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-pre-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-10",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4snapshot10540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-9",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4Snapshot9540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-8",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4snapshot8540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4snapshot7540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4snapshot6540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/264snapshot5540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2026101313.44.02540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/264snapshot3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.4snapshot2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.4-snapshot-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2026092216.02.58540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/dappledcamp540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-rc-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3rc3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-rc-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-rc-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-pre-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-pre-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-pre-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-10",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot10540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-9",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot9540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-8",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot8540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot7540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot6540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot5540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot4540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.3-snapshot-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.3snapshot1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-rc-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-rc-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-pre-6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2pre6540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-pre-5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2pre5540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-pre-4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2pre4540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-pre-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-pre-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-pre-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-snapshot-8",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2snapshot8540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-snapshot-7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2snapshot7540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-snapshot-6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2snapshot6540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-snapshot-5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2snapshot5540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-snapshot-4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2snapshot4540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-snapshot-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2snapshot3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1.2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1.2-rc-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1.2rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.2-snapshot-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.2snapshot1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2611540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1.1-rc-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1.1rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-rc-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1rc3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-rc-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-rc-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-pre-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-pre-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-pre-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-11",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot11540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-10",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot10540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-9",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot9540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-8",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snaphot8540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot7540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot6540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot5540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/540x5402.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot3540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot2540x540.jpg"
+      }
+    },
+    {
+      "version": "26.1-snapshot-1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/26.1snapshot1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11rc3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11pre5540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11pre4540x540.png"
+      }
+    },
+    {
+      "version": "1.21.11-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.11-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.11pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "25w46a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w46a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w45a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w45a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w44a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w44a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w43a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w43a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w42a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w42a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w41a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w41a540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.10",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.10540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.10-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.10rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.9",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.9540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.9-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.9rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.9-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.9pre4540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.9-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.9pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.9-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.9pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.9-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.9pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "25w37a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w37a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w36b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w36b540x540.jpg"
+      }
+    },
+    {
+      "version": "25w36a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w36a540x540.png"
+      }
+    },
+    {
+      "version": "25w35a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w35a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w34b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w34b277x277.jpg"
+      }
+    },
+    {
+      "version": "25w34a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w34a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w33a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w33a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w32a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w32a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w31a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w31a540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.8",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.8540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.8-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1218rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.7540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.7-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.7rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.7-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/launcher.jpg"
+      }
+    },
+    {
+      "version": "1.21.6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.6540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.6-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1216rc1launcher.jpg"
+      }
+    },
+    {
+      "version": "1.21.6-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.6pre4540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.6-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.6pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.6-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.6pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.6-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.6pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "25w21a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w21a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w20a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w20a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w19a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w19a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w18a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w18a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w17a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w17a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w16a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w16a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w15a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w15a540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.5540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.5-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.5rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.5-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.5rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.5-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.5pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.5-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.5pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.5-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.5pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "25w10a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w10a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w09b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w09b540x540.jpg"
+      }
+    },
+    {
+      "version": "25w09a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w09a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w08a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w08a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w07a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w07a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w06a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w06a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w05a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w05a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w04a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w04a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w03a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w03a540x540.jpg"
+      }
+    },
+    {
+      "version": "25w02a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25w02a540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.4540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.4-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.4rc3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.4-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.4rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.4-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.4rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.4-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.4pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.4-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.4pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.4-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.4prerelease1540x540.jpg"
+      }
+    },
+    {
+      "version": "24w46a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w46a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w45a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w45a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w44a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w44a540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.2-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.2rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.2-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.2rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.2-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.2pre5540x540.png"
+      }
+    },
+    {
+      "version": "1.21.2-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.2pre4540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.2-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.2pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.2-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.2prerelease2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.2-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1212pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "24w40a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w40a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w39a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w39a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w38a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w38a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w37a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w37a540x540.jpeg"
+      }
+    },
+    {
+      "version": "24w36a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w36a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w35a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w35a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w34a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w34a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w33a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w33a540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21.1-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21.1rc1540.jpg"
+      }
+    },
+    {
+      "version": "1.21",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21540x540header.jpg"
+      }
+    },
+    {
+      "version": "1.21-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21pre4540x540.jpg"
+      }
+    },
+    {
+      "version": "1.21-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21pre3540x540.png"
+      }
+    },
+    {
+      "version": "1.21-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21pre2540x540.jpeg"
+      }
+    },
+    {
+      "version": "1.21-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.21pre1540x540jpg.jpg"
+      }
+    },
+    {
+      "version": "24w21b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w21b540x540.jpg"
+      }
+    },
+    {
+      "version": "24w21a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w21a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w20a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w20a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w19b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w19b540x540.jpg"
+      }
+    },
+    {
+      "version": "24w19a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w19a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w18a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w18a540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.6540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.6-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.6rc1540540.jpeg"
+      }
+    },
+    {
+      "version": "1.20.5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.5-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5rc3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.5-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5rc2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.5-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5rc1540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.5-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5pre4540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.5-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5pre3540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.5-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5pre2540x540.jpg"
+      }
+    },
+    {
+      "version": "1.20.5-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1.20.5pre1540x540.jpg"
+      }
+    },
+    {
+      "version": "24w14a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w14a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w13a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w13a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w12a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w12a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w11a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w11a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w10a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w10a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w09a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w09a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w07a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w07a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w06a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w06a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w05b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w05b540x540.jpg"
+      }
+    },
+    {
+      "version": "24w05a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w05a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w04a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/24w04a540x540.jpg"
+      }
+    },
+    {
+      "version": "24w03b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6PHWdgzWhLcdhaZ0tAH4D2MinecraftSnapshot24w03b.jpeg"
+      }
+    },
+    {
+      "version": "24w03a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4fDK12mvQXumuE4cYZhqDrMinecraftSnapshot24w03a.jpeg"
+      }
+    },
+    {
+      "version": "23w51b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4vtSUQm5xgwTwkrKiPhaJ2MinecraftSnapshot23w51b.jpeg"
+      }
+    },
+    {
+      "version": "23w51a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7smruuoaAJBYzSnHrA1b0HMinecraftSnapshot23w51a.jpeg"
+      }
+    },
+    {
+      "version": "1.20.4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/78lvSIdTl1HmVNoHTTnYkAMinecraft1.20.4.jpeg"
+      }
+    },
+    {
+      "version": "1.20.4-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5PCZYjm1Tj4fQeQjZPLi7f1.20.4ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.20.3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7gdLuqNV769mqNvZ0aqCeMMinecraft1.20.3HeaderImage.jpeg"
+      }
+    },
+    {
+      "version": "1.20.3-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6qVinriuQNMyPnrigdAALH1.20.3ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.20.3-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1dIuDirGiJPZuDPV5ISEwjMinecraft1.20.3PreRelease4.jpeg"
+      }
+    },
+    {
+      "version": "1.20.3-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4wbIC8i3FTx0BO20vKl72xMinecraft1.20.3PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.20.3-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/TGBZKvRJtzchOkppfpk55Minecraft1.20.3PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "1.20.3-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1BQ6S3YytROiWzczc2tfqu1.20.3pre1.jpeg"
+      }
+    },
+    {
+      "version": "23w46a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3WxXBg9OlgBrrhXf6r7ya8Snapshot23w46a.jpeg"
+      }
+    },
+    {
+      "version": "23w45a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3FO2iDofAKJp5bYNryHdip23w45a.jpeg"
+      }
+    },
+    {
+      "version": "23w44a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/68DcvIdQrdxJFXgzcbcfd023w44a.jpeg"
+      }
+    },
+    {
+      "version": "23w43b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5NViBiaSZqeS84ceCQHScV23w43b.jpeg"
+      }
+    },
+    {
+      "version": "23w43a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2EbeiILJpcwrxjERY1lihJMinecraftSnapshot23w43a.jpeg"
+      }
+    },
+    {
+      "version": "23w42a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1yloQKNd6Em6Peol5pSujn23w42a.jpeg"
+      }
+    },
+    {
+      "version": "23w41a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/55Naa3hciGsAVxmddnxwDj23w41a.jpeg"
+      }
+    },
+    {
+      "version": "23w40a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/D6g4Pz9Zc2BWk0XDPeUFL23w40a.jpeg"
+      }
+    },
+    {
+      "version": "1.20.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2ss6LmuBBnwtlDMN66eTOVMinecraft1.20.2.jpeg"
+      }
+    },
+    {
+      "version": "1.20.2-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/rkVrM1zm3QKTXIfbUjYS1Minecraft1.20.2ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.20.2-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7roAtmWGt8vqSA2weV2xaYMinecraft1.20.2ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.20.2-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7kQVu4plUIw8WXacqOfKbP1.20.2PreRelease4.jpeg"
+      }
+    },
+    {
+      "version": "1.20.2-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3D6QULI6G8M3NTIY2ivI9P1.20.2PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.20.2-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3YEsU0DuLrvpCP2K6fDuFOMinecraft1.20.2PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.20.2-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1ZMdEAqqvteFbHIsAs9UeAMinecraft1.20.2PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "23w35a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2wKHgHWaPNp3utdYVjapHU23w35a.jpeg"
+      }
+    },
+    {
+      "version": "23w33a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6d9moEJlZe6sLBvBgCCG5p23w33a.jpeg"
+      }
+    },
+    {
+      "version": "23w32a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1KyhSzRU6tRIaGlauySjqm23w32a.jpeg"
+      }
+    },
+    {
+      "version": "23w31a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/fQHtqJ7FkmDJFkxG069KS23w31a.jpeg"
+      }
+    },
+    {
+      "version": "1.20.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5GW9TGsMULr7xEsDrhxS3n1.20.1.jpeg"
+      }
+    },
+    {
+      "version": "1.20.1-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3DncvQ6KN0xEii4NBmxbNl1.20.1ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.20",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5z34wu1BO6GFm83f9tEpASMinecraft1.20.jpeg"
+      }
+    },
+    {
+      "version": "1.20-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3ARVyBsQuOiTM9AesxaqhlMinecraft1.20ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.20-pre7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7cTP7gY7VnYfK0GgT3I7odMinecraft1.20Prerelease7.jpeg"
+      }
+    },
+    {
+      "version": "1.20-pre6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/47LKAjHbDMRiXbz9CP9IqJ1.20pre6.jpeg"
+      }
+    },
+    {
+      "version": "1.20-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2BNoJLoToT2oEki8TO1gdz1.20pre5.jpeg"
+      }
+    },
+    {
+      "version": "1.20-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1sp2ssTrD52vUIbE0yC54b1.20pre4.jpeg"
+      }
+    },
+    {
+      "version": "1.20-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5bYGv8nSnYJrWOQkA8TpeH1.20pre3.jpeg"
+      }
+    },
+    {
+      "version": "1.20-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3WXHwKTKr2PCwfgluW3AXa1.20pre2.jpeg"
+      }
+    },
+    {
+      "version": "1.20-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/Dx2CbY43lHrmjhfS4qMzh1.20Prerelease1.jpeg"
+      }
+    },
+    {
+      "version": "23w18a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7Hb1Zl4QdRXjIsz1rzpVJM23w18alauncher.jpeg"
+      }
+    },
+    {
+      "version": "23w17a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4QTyAz9h2jh1BIFrIvUJMI23w17a.jpeg"
+      }
+    },
+    {
+      "version": "23w16a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/73PPYPpI0ScKeiz1VCczPX23w16a.jpeg"
+      }
+    },
+    {
+      "version": "23w14a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5QcDpXMhO6zDEQpy1nij6qMinecraftSnapshot23w14a.jpeg"
+      }
+    },
+    {
+      "version": "23w13a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7urVgsoCrB36XU1uk53PS423w13a.jpeg"
+      }
+    },
+    {
+      "version": "23w12a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2mcbXLmflgzZgmxe0rARyw23w12a.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7lKi3Yf0Qyt3y6hniqecG11.19.4.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6dyiGPZfVuSYF9LOPVWoIH1.19.4rc3.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7pWglXBo8qTToOQE8wCgs0Minecraft1.19.4ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5l25yZmOgQZFXZIKnISRxa1.19.4ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5l3l7ztGHYl3ssdtPGDqHX1.19.4pre4.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6lUmfL696o3Z63NLgtipiX1.19.4pre3.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/DWuAi2QfKqx3NuCzmsneM1.19.4pre2.jpeg"
+      }
+    },
+    {
+      "version": "1.19.4-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/KaIB6pVvWtHH03KSquA9R1.19.4pre1.jpeg"
+      }
+    },
+    {
+      "version": "23w07a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2TISllJwYeDTTI0WCkXPks23w07a.jpeg"
+      }
+    },
+    {
+      "version": "23w06a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/y87NtdOZFDp7aTf3Dk3jB23w06a.jpeg"
+      }
+    },
+    {
+      "version": "23w05a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2mydqxGYt5L7jLP589z40C23w05a.jpeg"
+      }
+    },
+    {
+      "version": "23w04a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7gvteMCEMoXC8Gy6PR79AM23w04a.jpeg"
+      }
+    },
+    {
+      "version": "23w03a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5zYawt9vWcf1ewB4ST4UUf23w03a.jpeg"
+      }
+    },
+    {
+      "version": "1.19.3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5DYgVWypgtWoFKncn69evgMinecraftJavaEdition1.19.3.jpeg"
+      }
+    },
+    {
+      "version": "1.19.3-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3uDNCdFUh1yfCyu1TQOk9jMinecraft1.19.3ReleaseCandidate3.jpeg"
+      }
+    },
+    {
+      "version": "1.19.3-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/55H6ABuYQg5qKKuO6JUx0UMinecraft1.19.3ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.19.3-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2T60L1L7dAlG10K0h9eswFMinecraft1.19.3ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.19.3-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3ynX3AFV8ZJ8CO5CnpP0kBMinecraft1.19.3Prerelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.19.3-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/ppHUa6IhI6aNznNjkruKiMinecraft1.19.3PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.19.3-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3Djxi1dmypORjSH2TskaNWMinecraft1.19.3PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "22w46a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7BAHc79ge1Oe4cmqkmitn5MinecraftSnapshot22w46a.jpeg"
+      }
+    },
+    {
+      "version": "22w45a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/19oa5i6rLGbtapRTAnCZBEMinecraftSnapshot22w45a.jpeg"
+      }
+    },
+    {
+      "version": "22w44a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7ifFFANFQbhzA7bL0u9QOuMinecraftSnapshot22w44a.jpeg"
+      }
+    },
+    {
+      "version": "22w43a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1E8YEo0dHFGS5Ix1cZSUVbMinecraftSnapshot22w43a.jpeg"
+      }
+    },
+    {
+      "version": "22w42a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2bTA9zkVEovuz76G8ExjSWMinecraftSnapshot22w42a.jpeg"
+      }
+    },
+    {
+      "version": "1.19.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1INK07rU4Fg1UOSBmPWKqkMinecraftJavaEdition1.19.2.jpeg"
+      }
+    },
+    {
+      "version": "1.19.2-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2yisPopMFpxhSarXPDdVLPMinecraft1.19.2ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.19.2-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2yisPopMFpxhSarXPDdVLPMinecraft1.19.2ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1QNJ5IUclyIyXJVkjhOPc1MinecraftJavaEdition1.19.1.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3uoCd62jkWQWk3qDUum45nMinecraft1.19.1ReleaseCandidate3.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/11QUGDKOqCRLWKs6uiF2NBMinecraft1.19.1ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-pre6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4uXCLUDUtkcVTdLrWlFCzaMinecraft1.19.1PreRelease6.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7zHWX9Jeqr9axRS8KAwvyhMinecraft1.19.1Prerelease5.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3jETbveMU8FHEHenhbEWqeMinecraft1.19.1PreRelease4.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/75Co0egFgeSwfLEznJO5qgMinecraft1.19.1PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1GOU8vbN1sz48Xdxgb38j5Minecraft1.19.1PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5gVhMJPDG0CcoHFJ5wuI5BMinecraft1.19.1ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.19.1-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6Ee3mauRbYpsTUlN0HpA7FMinecraft1.19.1PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "22w24a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2iMTeb2vU7BaXjrxm8MXh8MinecraftSnapshot22w24a.jpeg"
+      }
+    },
+    {
+      "version": "1.19",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3y7HEbmnvF5ZtvQuJ6yDHjMinecraftJavaEdition1.19.jpeg"
+      }
+    },
+    {
+      "version": "1.19-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7iaD5Cwd4nvCtkw7msUPflMinecraft1.19ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.19-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2VzlK3EyR9oVzDzgzSrgSGMinecraft1.19ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.19-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5q7SvyhbVSrxEZ0pS1QIEsMinecraft1.19PreRelease5.jpeg"
+      }
+    },
+    {
+      "version": "1.19-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5qyPCy1Dxti1oZf1Cqk3I6Minecraft1.19PreRelease4.jpeg"
+      }
+    },
+    {
+      "version": "1.19-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/03Dnel6R2Ap0EJKZH1QGnMinecraft1.19PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.19-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4TrU54SFt9M4YRcMibTLJKMinecraft1.19PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.19-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1HGhyb8mhmu1BJptANZbmDMinecraft1.19PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "22w19a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5lwFRUqZD25Jv8a7tQ89gJMinecraftSnapshot22w19a.jpeg"
+      }
+    },
+    {
+      "version": "22w18a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/xhSRNIeqPJWjuD3OEd2XqMinecraftSnapshot22w18a.jpeg"
+      }
+    },
+    {
+      "version": "22w17a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2nnq5X9ekceyK7t2imw3PyMinecraftSnapshot22w17a.jpeg"
+      }
+    },
+    {
+      "version": "22w16b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7Ke2IJRbvjZknLE7uj58IeMinecraftSnapshot22w16a.jpeg"
+      }
+    },
+    {
+      "version": "22w16a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7Ke2IJRbvjZknLE7uj58IeMinecraftSnapshot22w16a.jpeg"
+      }
+    },
+    {
+      "version": "22w15a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/17yy8doJmEL1RzGzdW3RFgMinecraftSnapshot22w15a.jpeg"
+      }
+    },
+    {
+      "version": "22w14a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3OcP1ftgD3LllUydGN1cjvMinecraftSnapshot22w14a.jpeg"
+      }
+    },
+    {
+      "version": "22w13a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5NtdSXYbUJ0GswpzsauTxoMinecraftSnapshot22w13a.jpeg"
+      }
+    },
+    {
+      "version": "22w12a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6gxRPQTtj2SY5ZayrQcob0MinecraftSnapshot22w12a.jpeg"
+      }
+    },
+    {
+      "version": "22w11a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5lVM1YtmMkqrPPqj6tFxuXMinecraftSnapshot22w11a.jpeg"
+      }
+    },
+    {
+      "version": "1.18.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5hKF2GUp8XiOAmxBTA2lK9MinecraftJavaEdition1.18.2.jpeg"
+      }
+    },
+    {
+      "version": "1.18.2-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5MBFr9DsHEkroSlf4x3zNIMinecraft1.18.2ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.18.2-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/EP5txBf1xc2caULb8fQ0qMinecraft1.18.2PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.18.2-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2odyHxHrReEQ0N4vhq20sNMinecraft1.18.2PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.18.2-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5HlA6oCcCX0v5GkYUvFlMwMinecraft1.18.2PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "22w07a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7iEIyVlLwodStIqiNAwuY1MinecraftSnapshot22w07a.jpeg"
+      }
+    },
+    {
+      "version": "22w06a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1BJfXpZp4GCx4r0tyWI1n8MinecraftSnapshot22w06a.jpeg"
+      }
+    },
+    {
+      "version": "22w05a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2Pj11cPiIFYmTTFCsc4hITMinecraftSnapshot22w05a.jpeg"
+      }
+    },
+    {
+      "version": "22w03a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/AxH0hSC8OqFA8cgFVNDBjMinecraftSnapshot22w03a.jpeg"
+      }
+    },
+    {
+      "version": "1.18.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4Nouq4VPTZzASpfI8Y6jheMinecraftJavaEdition1.18.1.jpeg"
+      }
+    },
+    {
+      "version": "1.18.1-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7pgl1GLhvAcpGD1XjMNAFwMinecraft1.18.1ReleaseCandidate3.jpeg"
+      }
+    },
+    {
+      "version": "1.18.1-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/14h4i80FTE5XEcC5u7yEgOMinecraft1.18.1ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.18.1-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1fuCAZ88bRrTLIXNUzCEp1Minecraft1.18.1ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.18.1-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7MKydi9gX1xFonl0Ansp7BMinecraft1.18.1PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "1.18",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7EFAhSNiC0uUZCEAUlob9zMinecraftJavaEdition1.18.jpeg"
+      }
+    },
+    {
+      "version": "1.18-rc4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4gAKIhVz2RD6kNYiInwlu4Minecraft1.18ReleaseCandidate4.jpeg"
+      }
+    },
+    {
+      "version": "1.18-rc3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/59XKzvxBRktP1O9DHmiflYMinecraft1.18ReleaseCandidate3.jpeg"
+      }
+    },
+    {
+      "version": "1.18-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4JFt6GK72Fr4MlvfUn85tBMinecraft1.18ReleaseCandidate.jpeg"
+      }
+    },
+    {
+      "version": "1.18-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6ZA7OtN42n7kxwvno8j01YMinecraft1.18ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre8",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1fystB85T9spdSapJv48IpMinecraft1.18Prerelease8.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4cQ8Ex1vWx8DOTltVB8hsTMinecraft1.18PreRelease7.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2y587iZvotTdPMfmmTjy3QMinecraft1.18PreRelease6.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6Uo4tgjgiLN2uaXNZ3cE3QMinecraft1.18PreRelease5.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4jawFwmIepP7qwaunM6z0UMinecraft1.18PreRelease4.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6Z9tbzxR5G6A5g7xsnGgQDMinecraft1.18PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2EZ7UeYYOAelu9VZMyxfsQMinecraft1.18PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.18-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4jP6U3YKmKX4wVC94y6AXRMinecraft1.18PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "21w44a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2QiXLGnSfFba6uwAJDtw1GMinecraftSnapshot21w44a.jpeg"
+      }
+    },
+    {
+      "version": "21w43a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6F5asLVLsci2lnTzK4MEQwMinecraftSnapshot21w43a.jpeg"
+      }
+    },
+    {
+      "version": "21w42a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1zIwpD2IVNhqQHeYVwXt4lMinecraftSnapshot21w42a.jpeg"
+      }
+    },
+    {
+      "version": "21w41a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7BPkwG3Szzh32zH0NDZgXdMinecraftSnapshot21w41a.jpeg"
+      }
+    },
+    {
+      "version": "21w40a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6SHEDBxww8GdsseESVwN65MinecraftSnapshot21w40a.jpeg"
+      }
+    },
+    {
+      "version": "21w39a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7Whe9NJYyVwlQrGORvyHEMinecraftSnapshot21w39a.jpeg"
+      }
+    },
+    {
+      "version": "21w38a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/75A9uxqhstfn2QcUHV18PzMinecraftSnapshot21w38a.jpeg"
+      }
+    },
+    {
+      "version": "21w37a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7H6FU2EdVrEYrnGA0HeY1TMinecraftSnapshot21w37a.jpeg"
+      }
+    },
+    {
+      "version": "1.17.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7MFXTVi8cdecQtDHTZDnMFMinecraftJavaEdition1.17.1.jpeg"
+      }
+    },
+    {
+      "version": "1.17.1-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4EYs2N8F9Kq00HgfNa1E8eMinecraft1.17.1ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.17.1-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4KeM8UUnmyWSUeWujNfXUbMinecraft1.17.1ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.17.1-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2IcaEqPutAW1Ygg9TDm7VwMinecraft1.17.1PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.17.1-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/0j4bVu5PZHCHg7NEOjecPMinecraft1.17.1PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.17.1-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4KeM8UUnmyWSUeWujNfXUbMinecraft1.17.1ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.17",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/39zlAqPlUoySJzaXYMW5GsMinecraftJavaEdition1.17.jpeg"
+      }
+    },
+    {
+      "version": "1.17-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7cvFdnAlGlqnJwXfzdiQKbMinecraft1.17ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.17-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1TWKaBPYqT20J0DY5MsT9KMinecraft1.17ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.17-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/71X4RlsX5prDNZVsfmKKL9Minecraft1.17PreRelease5.jpeg"
+      }
+    },
+    {
+      "version": "1.17-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2Ko1BjxuG3lwWIpnOQq7UKMinecraft1.17PreRelease4.jpeg"
+      }
+    },
+    {
+      "version": "1.17-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/23RLy8kniMeafMciOHgGSeMinecraft1.17PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.17-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2gerBFNSlhgfkq6SqJQucYMinecraft1.17PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.17-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5lFJsQ1f575U2RWqB7a2wxMinecraft1.17PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "21w20a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2tfv3Zpc3Go5X4HEU4XkynMinecraftSnapshot21w20a.jpeg"
+      }
+    },
+    {
+      "version": "21w19a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2hSe0he8D6BY9NrL0MIx2SMinecraftSnapshot21w19a..jpeg"
+      }
+    },
+    {
+      "version": "21w18a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1JNc8EvmCLPkfB9VgIhU6WMinecraftSnapshot21w18a.jpeg"
+      }
+    },
+    {
+      "version": "21w17a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5TOVrIg32cunIcBrdj9SeOMinecraftSnapshot21w17a.jpeg"
+      }
+    },
+    {
+      "version": "21w16a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4ZRTSabh1jBMMDRRUBMW5RMinecraftSnapshot21w16a.jpeg"
+      }
+    },
+    {
+      "version": "21w15a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1soQVr9GWJBaTmnOjp6AllMinecraftSnapshot21w15a.jpeg"
+      }
+    },
+    {
+      "version": "21w14a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1Je4Xie3Nm6Qzd18bBAqsaMinecraftSnapshot21w14a.jpeg"
+      }
+    },
+    {
+      "version": "21w13a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/10pqOfbPGLGcpPhzdJzqbUMinecraftSnapshot21w13a.jpeg"
+      }
+    },
+    {
+      "version": "21w11a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5XsITz60rw64fv9MY45Kv0MinecraftSnapshot21w11a.jpeg"
+      }
+    },
+    {
+      "version": "21w10a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/32iBOEufVIs9fVRV9E01HxMinecraftSnapshot21w10a.jpeg"
+      }
+    },
+    {
+      "version": "21w08b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1WLw346Od5pL9SjtAGl50CMinecraftSnapshot21w08b.jpeg"
+      }
+    },
+    {
+      "version": "21w08a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4sSEag1CtkkJ99bS75UeCnMinecraftSnapshot21w08a.jpeg"
+      }
+    },
+    {
+      "version": "21w07a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5f1q3fVxXdtQktsPosBNxbMinecraftSnapshot21w07a.jpeg"
+      }
+    },
+    {
+      "version": "21w06a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7MMApSWXoduZkEnBXFzBmRMinecraftSnapshot21w06a.jpeg"
+      }
+    },
+    {
+      "version": "21w05b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1g8AyvsDMrlOuRQGIgOa1rMinecraftSnapshot21w05b.jpeg"
+      }
+    },
+    {
+      "version": "21w05a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/LmgAr6WQp2lw2vn0QEYo0MinecraftSnapshot21w05a.jpeg"
+      }
+    },
+    {
+      "version": "21w03a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/79hTkvbP4FzIAp6oM4PVZMinecraftSnapshot21w03a.jpeg"
+      }
+    },
+    {
+      "version": "1.16.5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2q0u4Zq5AM17pwj5twUIQ0MinecraftJavaEdition1.16.5.jpeg"
+      }
+    },
+    {
+      "version": "1.16.5-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4YrSCtvQos69XIkVQcqyh3Minecraft1.16.5ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "20w51a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3z88tKYv4xaB7GicqrMjf3MinecraftSnapshot20w51a.jpeg"
+      }
+    },
+    {
+      "version": "20w49a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/FqfWb8uU3uG0U6zETb0txMinecraftSnapshot20w49a.jpeg"
+      }
+    },
+    {
+      "version": "20w48a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6ed5WMqcWsxve1eH3gkBOjMinecraftSnapshot20w48a.jpeg"
+      }
+    },
+    {
+      "version": "20w46a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/58kSwKRy4KZ2U7J6GYPrbLMinecraftSnapshot20w46a.jpeg"
+      }
+    },
+    {
+      "version": "20w45a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/609A8JeHyGW0zQhAX1TLVgMinecraftSnapshot20w45a.jpeg"
+      }
+    },
+    {
+      "version": "1.16.4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1Loxr42uBbxajI5Zl2UEO5MinecraftJava1.16.4.jpeg"
+      }
+    },
+    {
+      "version": "1.16.4-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1Wy9MhKkhr0fpssOSRVfbhMinecraft1.16.4ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.16.4-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7iwl8Nsc13Sjzl3mxjFyrM1.16.4prerelease2launcher.jpeg"
+      }
+    },
+    {
+      "version": "1.16.4-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/25gutv3APDXBNujt6Cjdw0Minecraft1.16.4PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "1.16.3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2NPt0bfQAozd3H2g5pkeygMinecraftJavaEdition1.16.3.jpeg"
+      }
+    },
+    {
+      "version": "1.16.3-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4SyqXk7WwZtoVDdufBIUaVMinecraft1.16.3ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.16.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7M9HVQnnMCnkmAFLSCexRkMinecraftJavaEdition1.16.2.jpeg"
+      }
+    },
+    {
+      "version": "1.16.2-rc2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6qXo34uba7wT5XeQMK21CbMinecraft1.16.2ReleaseCandidate2.jpeg"
+      }
+    },
+    {
+      "version": "1.16.2-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3GuVHXZm1vRdAyim7iycz8Minecraft1.16.2ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.16.2-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4nAfEbttivbJ9JiCzy85shMinecraft1.16.2PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.16.2-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5rJMg3s9hSP4REgv9U438IMinecraft1.16.2PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.16.2-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/ubJhm5rJm96nIjKgKtZ77Minecraft1.16.2PreRelease1.jpeg"
+      }
+    },
+    {
+      "version": "20w30a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6XRb5otYy56gj5dLa5N7UYMinecraftSnapshot20w30a.jpeg"
+      }
+    },
+    {
+      "version": "20w29a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6VmqcPB2Hp7bwCBwZjHbtBMinecraftSnapshot20w29a.jpeg"
+      }
+    },
+    {
+      "version": "20w28a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7LMvroo6dB2rcHsVnBNlfKMinecraftSnapshot20w28a.jpeg"
+      }
+    },
+    {
+      "version": "20w27a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2aQoyn6vsEYh1DyWEm8tHOMinecraftSnapshot20w27a.jpeg"
+      }
+    },
+    {
+      "version": "1.16.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4XOK1UzXoMf5h3mkZRqd80MinecraftJava1.16.1.jpeg"
+      }
+    },
+    {
+      "version": "1.16",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7wIPfGRxzuD0koOQmi7acXMinecraft1.16.jpeg"
+      }
+    },
+    {
+      "version": "1.16-rc1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4PoIcxSm4j7dqKwKhqweyJMinecraft1.16ReleaseCandidate1.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre8",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3ukGk2NKZuiPklIFYr8wRvMinecraft1.16PreRelease8.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre7",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6zj4EHHj15565NdsNlSnjQMinecraft1.16PreRelease7.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre6",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1fK7Qf6xA5xIaiMlF8cHCgMinecraft1.16PreRelease6.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre5",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7lEW2QbwoNPLJ3O1gzCn1qMinecraft1.16PreRelease5.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre4",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/65kfQiAOhJLCP2qIazUz6xMinecraft1.16PreRelease4.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre3",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1ysPCbVFobfFSrdiFs1VxAMinecraft1.16PreRelease3.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6p2EO8Ngb4hfRBrRl2agAAMinecraft1.16PreRelease2.jpeg"
+      }
+    },
+    {
+      "version": "1.16-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5Ap9tbl9C5IxlOyZjTMtQJ116pre1launcher.jpeg"
+      }
+    },
+    {
+      "version": "20w22a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5894ElXCavpUkmXwzdMpmPMinecraftSnapshot20w22a.jpeg"
+      }
+    },
+    {
+      "version": "20w21a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6tVzx8YXQFmgValFdkeBhjMinecraftSnapshot20w21a.jpeg"
+      }
+    },
+    {
+      "version": "20w20b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1MR26G5ABP8HVKRAqw5HNYMinecraftSnapshot20w20b.jpeg"
+      }
+    },
+    {
+      "version": "20w19a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3QijpjAPfYqXDGdKKpn4DdMinecraftSnapshot20w19a.jpeg"
+      }
+    },
+    {
+      "version": "20w18a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/5ENCuHLC048Z1QkSxOFjj8MinecraftSnapshot20w18a.jpeg"
+      }
+    },
+    {
+      "version": "20w17a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1NUKGIsqs4XYDiPh70Omy5MinecraftSnapshot20w17a.jpeg"
+      }
+    },
+    {
+      "version": "20w16a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1nBhYHv7TgT6heAOiQ1dbEMinecraftSnapshot20w16a.jpeg"
+      }
+    },
+    {
+      "version": "20w15a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/cXjiJDq83mgeK5ZbJZBYGMinecraftSnapshot20w15a.jpeg"
+      }
+    },
+    {
+      "version": "20w14a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2JfQtXJHDx0YnLQKXRcJ25MinecraftSnapshot20w14a.jpeg"
+      }
+    },
+    {
+      "version": "20w13b",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7Ajqyk6GG9HF6zdD9hiKHkMinecraftSnapshot20w13a.jpeg"
+      }
+    },
+    {
+      "version": "20w13a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7Ajqyk6GG9HF6zdD9hiKHkMinecraftSnapshot20w13a.jpeg"
+      }
+    },
+    {
+      "version": "20w12a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6BIMvOAUTa5X5UF41qAPoPMinecraftSnapshot20w12a.jpeg"
+      }
+    },
+    {
+      "version": "20w11a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2TxTQ0A0JiO2UnlNe5VZ6rMinecraftSnapshot20w11a.jpeg"
+      }
+    },
+    {
+      "version": "20w10a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/NorwCeLDlnSDzHmxL1NtoMinecraftSnapshot20w10a.jpeg"
+      }
+    },
+    {
+      "version": "20w09a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/22L7a9R4XwNDkgFe0iaqB5apictureofcryingobsidianandtargetblock.jpeg"
+      }
+    },
+    {
+      "version": "20w08a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3EmzUeekdfD62dQLWYdPsHMinecraftSnapshot20w08a.jpeg"
+      }
+    },
+    {
+      "version": "20w07a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/4kMe40N4fBMFAhykmfFQ19MinecraftSnapshot20w07a.jpeg"
+      }
+    },
+    {
+      "version": "20w06a",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6gjOA5k9e3pxvo8w36vk8yMinecraftSnapshot22w06a.jpeg"
+      }
+    },
+    {
+      "version": "1.15.2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/6gf4oc4ieap8joCfr9648g1.15.2.jpeg"
+      }
+    },
+    {
+      "version": "1.15.2-pre2",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3286csCRSj7n3IFZbhtHu51.15.2prerelease.jpeg"
+      }
+    },
+    {
+      "version": "1.15.2-pre1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/3286csCRSj7n3IFZbhtHu51.15.2prerelease.jpeg"
+      }
+    },
+    {
+      "version": "1.15.1",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/1AGqWp5J2odxPJmpnm8az4buzzybees.jpeg"
+      }
+    },
+    {
+      "version": "1.15",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/76sLoAz622GiAuL0CysJSBBuzzybees1.15.jpeg"
+      }
+    },
+    {
+      "version": "1.14",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/7LxAxDLQcNJwaL4YhezhOIVillagePillage1.14.jpeg"
+      }
+    },
+    {
+      "version": "1.13",
+      "image": {
+        "url": "https://launchercontent.mojang.com/v2/images/2zsEGQgnYgmLEg81GAB0Jgaquatic.jpeg"
+      }
+    }
+  ]
+}

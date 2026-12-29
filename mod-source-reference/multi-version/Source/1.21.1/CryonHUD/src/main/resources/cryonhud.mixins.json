@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "dev.cryon.hud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GameRendererMixin",
+    "FrameLimitMixin",
+    "HudMixin",
+    "BossBarMixin",
+    "MouseMixin",
+    "TimePacketMixin",
+    "ScreenAccess",
+    "TitleHook",
+    "TickHook",
+    "NativeHudHook",
+    "WorldHook",
+    "GameMessageHook",
+    "ChatHook",
+    "AttackHook",
+    "KeyCategoryAccess",
+    "OptionsHook"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.cryon.menu.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ScreenBlurMixin",
+    "ScreenAccess",
+    "TitleHook",
+    "TickHook"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

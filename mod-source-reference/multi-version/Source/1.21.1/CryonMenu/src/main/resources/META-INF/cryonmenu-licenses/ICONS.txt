@@ -1,0 +1,7 @@
+settings.png: user-supplied black silhouette converted to white while retaining alpha.
+Other named icons: GNOME Project, Adwaita symbolic icon theme (https://www.gnome.org).
+Source distribution: https://download.gnome.org/sources/adwaita-icon-theme/
+Adaptation: rasterized and recolored white; adapted assets are offered under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) or applicable upstream terms in ADWAITA-COPYRIGHT.txt. Original icon SVGs included in source ZIP.
+capsule.png: geometric alpha mask for rounding buttons.
+
+cryon-logo.png: user-supplied original white/cyan Cryon C mark; black background removed and image cropped/resized with transparent padding.

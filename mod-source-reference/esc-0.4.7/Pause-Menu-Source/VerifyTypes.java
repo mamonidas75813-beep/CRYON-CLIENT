@@ -1,0 +1,13 @@
+import java.util.*;import java.nio.file.*;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import org.objectweb.asm.tree.analysis.*;
+class VerifyTypes extends Audit implements Opcodes{
+ static class V extends SimpleVerifier{
+  V(ClassNode c){super(ASM9,Type.getObjectType(c.name),c.superName==null?null:Type.getObjectType(c.superName),c.interfaces.stream().map(Type::getObjectType).toList(),(c.access&ACC_INTERFACE)!=0);}
+  @Override protected boolean isInterface(Type t){if(t.getSort()!=Type.OBJECT)return false;var c=get(t.getInternalName());if(c!=null)return (c.access&ACC_INTERFACE)!=0;try{return Class.forName(t.getClassName()).isInterface();}catch(Throwable x){return false;}}
+  @Override protected Type getSuperClass(Type t){if(t.getSort()!=Type.OBJECT)return Type.getObjectType("java/lang/Object");var c=get(t.getInternalName());if(c!=null)return c.superName==null?null:Type.getObjectType(c.superName);try{Class<?> cl=Class.forName(t.getClassName()).getSuperclass();return cl!=null?Type.getType(cl):null;}catch(Throwable x){return t.getInternalName().equals("java/lang/Object")?null:Type.getObjectType("java/lang/Object");}}
+  static boolean knows(Type t){if(t.getSort()!=Type.OBJECT)return true;if(get(t.getInternalName())!=null)return true;try{Class.forName(t.getClassName());return true;}catch(Throwable x){return false;}}
+  @Override protected boolean isAssignableFrom(Type t,Type u){if(t.equals(u))return true;if(t.getSort()==Type.OBJECT&&t.getInternalName().equals("java/lang/Object")&&u.getSort()>=Type.ARRAY)return true;if(t.getSort()==Type.ARRAY&&u.getSort()==Type.ARRAY){return t.getDimensions()==u.getDimensions()&&isAssignableFrom(t.getElementType(),u.getElementType());}if(t.getSort()!=Type.OBJECT||u.getSort()!=Type.OBJECT)return false;
+  if(!knows(t)||!knows(u))return true;return inherits(t.getInternalName(),u.getInternalName(),new HashSet<>());}
+  boolean inherits(String t,String u,Set<String> seen){if(t.equals(u))return true;if(!seen.add(u))return false;var c=get(u);if(c==null){try{return Class.forName(t.replace('/','.')).isAssignableFrom(Class.forName(u.replace('/','.')));}catch(Throwable x){return false;}}if(c.superName!=null&&inherits(t,c.superName,seen))return true;for(String i:c.interfaces)if(inherits(t,i,seen))return true;return false;}
+ }
+ public static void main(String[] a)throws Exception{read(a[0]);try(var p=Files.list(Path.of(System.getProperty("cryon.audit.root","startup-out/Fabric"),a[0]))){for(var f:p.toList())if(f.toString().endsWith(".jar"))mod(f);}for(var c:mods.values())for(var m:c.methods)if(m.instructions.size()>0&&!c.name.contains("/mixin/"))try{new Analyzer<BasicValue>(new V(c)).analyze(c.name,m);}catch(Exception e){System.out.println(c.name+" "+m.name+" "+e.getMessage());}}
+}

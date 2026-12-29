@@ -1,0 +1,22 @@
+Static checks: final override, inherited abstract class methods, direct resolvable method and field references.
+1.20.5: no findings in post-patch checks
+1.20.6: no findings in post-patch checks
+1.21.1: no findings in post-patch checks
+1.21.10: no findings in post-patch checks
+1.21.11: no findings in post-patch checks
+1.21.2: no findings in post-patch checks
+1.21.3: no findings in post-patch checks
+1.21.4: no findings in post-patch checks
+1.21.5: no findings in post-patch checks
+1.21.6: no findings in post-patch checks
+1.21.7: no findings in post-patch checks
+1.21.8: no findings in post-patch checks
+1.21.9: no findings in post-patch checks
+1.21: no findings in post-patch checks
+26.1.1: no findings in post-patch checks
+26.1.2: no findings in post-patch checks
+26.1: no findings in post-patch checks
+26.2: no findings in post-patch checks
+26.3: no findings in post-patch checks
+26.4.1: no findings in post-patch checks
+26.4: no findings in post-patch checks

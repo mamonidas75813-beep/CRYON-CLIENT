@@ -1,0 +1,58 @@
+name: CRYON CLIENT Windows (unsigned)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-tauri-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      RELEASE_REPO: ${{ vars.RELEASE_REPOSITORY || github.repository }}
+      PARTNER_REPO: ${{ vars.PARTNER_REPOSITORY || format('{0}/CRYON-PARTNERS', github.repository_owner) }}
+      PARTNER_BRANCH: ${{ vars.PARTNER_BRANCH || 'main' }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Check original launcher
+        run: |
+          npm run check
+          if ($LASTEXITCODE -ne 0) { throw 'Source check failed' }
+          npm test
+          if ($LASTEXITCODE -ne 0) { throw 'Launcher tests failed' }
+      - name: Configure public partner feed
+        run: node scripts/configure-release.js "$env:RELEASE_REPO" "$env:DEFAULT_BRANCH" "$env:PARTNER_REPO" "$env:PARTNER_BRANCH"
+      - name: Stage lightweight Node backend
+        run: node scripts/prepare-tauri-preview.mjs
+      - name: Test Tauri bridge
+        run: node scripts/test-tauri-bridge.mjs
+      - name: Compile unsigned Tauri installer
+        run: npx --yes --package @tauri-apps/cli@2 tauri build --bundles nsis --target x86_64-pc-windows-msvc
+      - name: Collect setup and checksum
+        run: |
+          $setup = @(Get-ChildItem 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis' -Filter '*-setup.exe' -File)
+          if ($setup.Count -ne 1) { throw 'Expected exactly one Tauri setup executable' }
+          New-Item -ItemType Directory -Force tauri-preview-dist | Out-Null
+          $version = node -p "require('./package.json').version"
+          $file = "tauri-preview-dist/CRYON-CLIENT-UNSIGNED-Setup-$version.exe"
+          Copy-Item $setup[0].FullName $file
+          $info = Get-Item $file
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($info.Name)" | Set-Content tauri-preview-dist/SHA256SUMS.txt
+          $mb = [math]::Round($info.Length / 1MB, 2)
+          "Installer size: $mb MiB" | Tee-Object -FilePath tauri-preview-dist/BUILD-SIZE.txt
+          "Installer size: $mb MiB" | Out-File -Append $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CRYON-CLIENT-Windows-UNSIGNED
+          path: tauri-preview-dist/
+          if-no-files-found: error

@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories {
+        def localLoom = System.getenv('CRYON_LOCAL_LOOM_REPO')
+        if (localLoom) maven { url = uri(localLoom) }
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = 'CryonMenu'
