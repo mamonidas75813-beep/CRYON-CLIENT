@@ -44,7 +44,7 @@ jobs:
           $v = (Get-Content VERSION.txt -Raw).Trim()
           New-Item -ItemType Directory -Force release-out | Out-Null
           Copy-Item $setup[0].FullName "release-out/CRYON-CLIENT-Setup-$v.exe"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-setup
           path: release-out/*.exe
