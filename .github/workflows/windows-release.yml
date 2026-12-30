@@ -135,7 +135,7 @@ jobs:
       RELEASE_REPO: ${{ vars.RELEASE_REPOSITORY || github.repository }}
       GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: signed-release
           path: signed-release
