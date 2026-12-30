@@ -10,10 +10,10 @@ import { getGameInstancePath } from '../modules/launcher/paths.js';
 import { installBundledCryonMods } from '../modules/mods/cryon-bundled.js';
 import { listInstalledMods, removeInstalledMod } from '../modules/mods/modrinth.js';
 const assets=path.resolve('assets/starter-mods/cryon');
-test('21 unique releases and 42 exact SHA-256 verified Fabric preview JARs',async()=>{
+test('21 unique releases and 63 exact SHA-256 verified Fabric preview JARs',async()=>{
  assert.deepEqual(new Set(CRYON_VERSIONS),new Set(['26.1','26.1.1','26.1.2','26.2','26.3','26.4','26.4.1','1.20.5','1.20.6','1.21',...Array.from({length:11},(_,i)=>'1.21.'+(i+1))]));
  for(const [version,build] of Object.entries(CRYON_BUILDS)){
-  assert.deepEqual(new Set(build.mods.map(x=>x.id)),new Set(['cryonhud','cryonmenu']));
+  assert.deepEqual(new Set(build.mods.map(x=>x.id)),new Set(['cryonhud','cryonmenu','cryonfps']));
   for(const mod of build.mods) {
    const bytes=await fs.readFile(path.join(assets,'Fabric',version,mod.filename));
    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),mod.sha256);
@@ -33,20 +33,20 @@ test('Cryon category refuses incorrect loaders, versions and old loader builds',
  assert.equal(isCryonLoaderBuildSupported('26.4.1','0.20.0'),false);
  assert.equal(isCryonLoaderBuildSupported('26.4.1','0.20.1'),true);
 });
-test('all supported profiles install exactly their matching two mods once; deleted mods remain deleted',async()=>{
+test('all supported profiles install exactly their matching three mods once; deleted mods remain deleted',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'cryon-bundle-'));
  try{
   for(const version of CRYON_VERSIONS){
    const profile=normalizeProfile({name:'Cryon '+version,category:'cryon',version,loader:'fabric'});
    const settings={gameDirectory:root,profiles:[profile],activeProfileId:profile.id,minecraftVersion:version,loader:'fabric'};
    const result=await installBundledCryonMods(settings,assets);
-   assert.equal(result.installed,2);assert.equal(result.failed,0);
+   assert.equal(result.installed,3);assert.equal(result.failed,0);
    const rows=await listInstalledMods(settings);
    assert.deepEqual(new Set(rows.map(x=>x.filename)),new Set(CRYON_BUILDS[version].mods.map(x=>x.filename)));
    for(const mod of CRYON_BUILDS[version].mods) assert.equal(crypto.createHash('sha256').update(await fs.readFile(path.join(getGameInstancePath(settings),'mods',mod.filename))).digest('hex'),mod.sha256);
    await removeInstalledMod(settings,rows[0].filename);
    assert.equal((await installBundledCryonMods(settings,assets)).alreadyAttempted,true);
-   assert.equal((await listInstalledMods(settings)).length,1);
+   assert.equal((await listInstalledMods(settings)).length,2);
   }
  }finally{await fs.rm(root,{recursive:true,force:true})}
 });
@@ -79,7 +79,7 @@ test('verified prior JAR upgrades preserve disabled state, backup, and deleted/c
  } finally {await fs.rm(root,{recursive:true,force:true});}
 });
 
-test('standard Fabric profiles get both matching JARs on creation or first Play, without duplicates',async t=>{
+test('standard Fabric profiles get all three matching JARs on first Play, without duplicates',async t=>{
  const {compatibleCryonPack}=await import('../modules/launcher/cryon-builds.js');
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'cryon-fabric-'));
  t.after(()=>fs.rm(root,{recursive:true,force:true}));
@@ -91,22 +91,41 @@ test('standard Fabric profiles get both matching JARs on creation or first Play,
   assert.equal(compatibleCryonPack({...profile,loaderVersion:'0.14.0'}),null);
   const settings={gameDirectory:root,profiles:[profile],activeProfileId:profile.id,minecraftVersion:version,loader:'fabric'};
   const first=await installBundledCryonMods(settings,assets,{retry:true});
-  assert.equal(first.installed,2);
+  assert.equal(first.installed,3);
   assert.deepEqual((await listInstalledMods(settings)).map(x=>x.filename).sort(),build.mods.map(x=>x.filename).sort());
   await removeInstalledMod(settings,build.mods[0].filename);
   await installBundledCryonMods(settings,assets,{retry:true});
-  assert.equal((await listInstalledMods(settings)).length,1);
+  assert.equal((await listInstalledMods(settings)).length,2);
  }
  assert.equal(compatibleCryonPack({version:'1.19.4',loader:'fabric',loaderVersion:'0.20.1'}),null);
 });
 
-test('ESC update ships the correct pair and identifies the preceding bundle',()=>{
+test('ESC update ships the correct trio and identifies the preceding bundle',()=>{
  for(const build of Object.values(CRYON_BUILDS)){
-  assert.equal(build.mods.length,2);
-  for(const [id,current,old] of [['cryonhud','0.4.7','0.4.3'],['cryonmenu','0.2.6','0.2.3']]){
+  assert.equal(build.mods.length,3);
+  for(const [id,current,old] of [['cryonhud','0.4.9','0.4.7'],['cryonmenu','0.2.9','0.2.6']]){
    const mod=build.mods.find(m=>m.id===id);
    assert.equal(mod.version,current);
    assert.ok(mod.previous.some(m=>m.filename===mod.filename.replace(current,old)));
   }
+ }
+});
+
+test('old profiles receive FPS once without restoring removed mods on every supported release',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'cryon-fps-upgrade-'));
+ t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ for(const version of CRYON_VERSIONS){
+  const profile=normalizeProfile({name:'FPS '+version,category:'cryon',version,loader:'fabric'});
+  const settings={gameDirectory:root,profiles:[profile],activeProfileId:profile.id,minecraftVersion:version,loader:'fabric'};
+  const dir=getGameInstancePath(settings);
+  await fs.mkdir(dir,{recursive:true});
+  await fs.writeFile(path.join(dir,'.cryon-bundled-mods-attempted'),JSON.stringify({pending:[]}));
+  const play=()=>installBundledCryonMods(settings,assets,{retry:true});
+  assert.equal((await play()).installed,1);
+  const fps=CRYON_BUILDS[version].mods.find(m=>m.id==='cryonfps');
+  assert.equal(fps.version,'1.0.0');
+  assert.deepEqual((await listInstalledMods(settings)).map(m=>m.filename),[fps.filename]);
+  await removeInstalledMod(settings,fps.filename);
+  assert.equal((await play()).installed,0);
  }
 });

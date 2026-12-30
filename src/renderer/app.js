@@ -1636,7 +1636,7 @@ async function initialize() {
     const initial = await api.getState();
     state.gameBusy = Boolean(initial.launcherRunning); wallpaper.sync();
     state.settings = initial.settings; state.account = initial.account; state.accounts = initial.accounts || [];
-    setText('#app-version', `v${initial.appVersion || '0.11.35'}`);
+    setText('#app-version', `v${initial.appVersion || '0.11.36'}`);
     state.performance = state.settings.performance || PRESETS.balanced;
     state.selectedPreset = state.settings.performancePreset || 'balanced';
     
@@ -1781,7 +1781,7 @@ function syncCreationSelection() {
   $('#create-loader-build').hidden = loader.value === 'vanilla';
   const build = getCryonBuild(version, loader.value);
   setText('#new-profile-compat', build ? 'Fabric ' + build.minLoader + '+ · Java ' + build.javaMajor + ' · Preview builds' : version ? loaderCompatibility(version,loader.value).message : 'No release available.');
-  setText('#starter-pack-note', build ? 'First Play installs Minecraft, CryonHUD, CryonMenu and compatible mods.' : loader.value === 'fabric' ? 'First Play installs Minecraft and compatible mods.' : 'First Play installs Minecraft and required game files.');
+  setText('#starter-pack-note', build ? 'First Play installs Minecraft, CryonHUD, CryonMenu, CryonFPS and compatible mods.' : loader.value === 'fabric' ? 'First Play installs Minecraft and compatible mods.' : 'First Play installs Minecraft and required game files.');
   setText('#create-version-title', version ? 'Minecraft ' + version : 'Choose a release');
   const img = $('#create-version-image');
   if (img.dataset.versionArt !== version) {
@@ -1824,7 +1824,7 @@ function renderVersionChoices() {
     const caption = document.createElement('span'); caption.className = 'cover-version-caption'; caption.textContent = item.label; art.append(caption);
     const detail = document.createElement('span'); detail.className = 'version-choice-detail';
     const title = document.createElement('span'); title.className = 'version-choice-title'; title.textContent = state.creationEdition === 'cryon' ? 'Cryon Client · Fabric' : item.exact ? 'Java Edition' : 'Minecraft ' + item.label;
-    const count = document.createElement('small'); count.textContent = item.exact ? (state.creationEdition === 'cryon' ? '2 bundled mods · Preview' : 'Release') : item.count + (item.count === 1 ? ' release' : ' releases');
+    const count = document.createElement('small'); count.textContent = item.exact ? (state.creationEdition === 'cryon' ? '3 bundled mods' : 'Release') : item.count + (item.count === 1 ? ' release' : ' releases');
     detail.append(title,count); button.append(art,detail);
     button.addEventListener('click', () => {
       if (state.profileSetup) return;

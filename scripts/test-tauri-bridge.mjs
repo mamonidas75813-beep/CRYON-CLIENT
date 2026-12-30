@@ -79,12 +79,13 @@ try{
  console.log('PASS: first Play installs bundled mods before game download.');
  assert.ok(jars.some(x=>x.startsWith('CryonHUD')));
  assert.ok(jars.some(x=>x.startsWith('CryonMenu')));
+ assert.ok(jars.some(x=>x.startsWith('CryonFPS')));
  const old=path.join(profile.folder,'mods','old.jar');
  await fs.writeFile(old,'old');
  const world=path.join(profile.folder,'saves','Test','level.dat');
  await fs.mkdir(path.dirname(world),{recursive:true});
  await fs.writeFile(world,'keep');
- assert.equal(await rpc('profiles:delete',profile.profile.id),3);
+ assert.equal(await rpc('profiles:delete',profile.profile.id),4);
  assert.equal(await fs.readFile(world,'utf8'),'keep');
  assert.equal((await rpc('profiles:list')).activeProfileId,profile.profile.id);
  await assert.rejects(fs.stat(old),{code:'ENOENT'});

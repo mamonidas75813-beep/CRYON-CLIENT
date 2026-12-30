@@ -12,7 +12,12 @@ export async function installBundledCryonMods(settings, assetRoot, { onProgress,
   const root = getGameInstancePath(settings);
   await fs.mkdir(root, { recursive: true });
   const marker=path.join(root,'.cryon-bundled-mods-attempted');
-  let pending=build.mods.map(mod=>mod.id);
+  const included=build.mods.map(mod=>mod.id);
+  let pending=[...included];
+  const saveProgress=async()=>{
+    await fs.writeFile(marker+'.tmp',JSON.stringify({pending,included}),{mode:0o600});
+    await fs.rename(marker+'.tmp',marker);
+  };
   const empty={alreadyAttempted:true,installed:0,skipped:0,failed:0,results:[]};
   if (retry && await fs.lstat(path.join(root,'.cryon-mods-cleared')).catch(error => {
     if (error.code !== 'ENOENT') throw error;
@@ -22,12 +27,17 @@ export async function installBundledCryonMods(settings, assetRoot, { onProgress,
     const old=await fs.readFile(marker,'utf8').catch(e=>{if(e.code!=='ENOENT')throw e;return null;});
     // Legacy timestamps cannot distinguish a deletion from a failed install.
     if (old!==null) {
-      if(!old.startsWith('{'))return empty;
-      pending=JSON.parse(old).pending;
-      if(!Array.isArray(pending)||!pending.length)return empty;
+      // Old packs offered only HUD and Menu. Add new IDs once, without
+      // re-creating any previously offered mod that the player removed.
+      const saved=old.trimStart().startsWith('{')?JSON.parse(old):{pending:[]};
+      const known=saved.included ?? ['cryonhud','cryonmenu'];
+      if(!Array.isArray(saved.pending)||!Array.isArray(known))throw Error('Invalid Cryon install record');
+      pending=included.filter(id=>saved.pending.includes(id)||!known.includes(id));
+      if(!pending.length)return empty;
+      await saveProgress();
     }
   }
-  try { if(!retry || !(await fs.stat(marker).catch(()=>null)))await fs.writeFile(marker,JSON.stringify({pending}),{flag:'wx',mode:0o600}); }
+  try { if(!retry || !(await fs.stat(marker).catch(()=>null)))await fs.writeFile(marker,JSON.stringify({pending,included}),{flag:'wx',mode:0o600}); }
   catch (error) { if (error.code === 'EEXIST') return { alreadyAttempted: true, installed: 0, skipped: 0, failed: 0, results: [] }; throw error; }
   const results = [];
   for (const mod of build.mods) {
@@ -48,8 +58,7 @@ export async function installBundledCryonMods(settings, assetRoot, { onProgress,
     } catch (error) { result.status = 'failed'; result.message = String(error.message || error); }
     if(result.status!=='failed'){
       pending=pending.filter(id=>id!==mod.id);
-      await fs.writeFile(marker+'.tmp',JSON.stringify({pending}));
-      await fs.rename(marker+'.tmp',marker);
+      await saveProgress();
     }
     results.push(result);
     try { onProgress?.({ ...result, completed: results.length, total: build.mods.length }); } catch { /* progress cannot interrupt install */ }

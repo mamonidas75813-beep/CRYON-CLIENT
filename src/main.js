@@ -504,7 +504,7 @@ function registerProfileHandlers() {
     const profile = normalizeProfile({...raw, id:undefined, instanceName:undefined}, {allowId:false});
     if (profile.loader !== 'vanilla' && !profile.loaderVersion) profile.loaderVersion = await latestLoaderBuild(profile.version, profile.loader);
     const exactPack=getCryonBuild(profile.version,profile.loader);
-    if(exactPack&&!compatibleCryonPack(profile)) throw Error('Cryon HUD and Menu require Fabric Loader '+exactPack.minLoader+' or newer. Choose a compatible loader.');
+    if(exactPack&&!compatibleCryonPack(profile)) throw Error('Cryon HUD, Menu and FPS require Fabric Loader '+exactPack.minLoader+' or newer. Choose a compatible loader.');
     normalizeProfile(profile);
     if (appSettings.profiles.length >= 50) throw new Error('You can create up to 50 profiles.');
     if (appSettings.profiles.some(item => item.name.toLowerCase() === profile.name.toLowerCase())) throw new Error('A profile with that name already exists.');
@@ -679,6 +679,7 @@ function registerLauncherHandlers() {
       // FastClient-style local first-run flow: create a pending settings marker
       // only when PLAY is pressed. EML/Minecraft then populate the real instance.
       await initializeProfileWorkspace(appSettings, profile, appSettings.performance);
+      const launchModSettings={...appSettings,gameDirectory:runtime.parent,activeProfileId:profile.id,minecraftVersion:profile.version,loader:profile.loader};
       const bundledPack = compatibleCryonPack({...profile, loaderVersion});
       if (profile.loader === 'fabric') {
         const report = message => {
@@ -692,17 +693,18 @@ function registerLauncherHandlers() {
           modProgress(item.completed,item.total);
           report(item.name+' — '+item.status+(item.message ? ': '+item.message : ''));
         };
+        const settings=launchModSettings;
         modProgress();
         report('Checking mods for '+profile.name+'…');
-        const settings={...appSettings,gameDirectory:runtime.parent,activeProfileId:profile.id,minecraftVersion:profile.version,loader:profile.loader};
+
         try {
           if (bundledPack) {
             phase = "Installing Cryon…";
             const result = await installBundledCryonMods(settings,path.resolve(__dirname,'../assets/starter-mods/cryon'),{retry:true,onProgress});
-            if (result.failed) report('Cryon HUD/Menu installation incomplete. Retry on next Play.');
+            if (result.failed) report('Cryon HUD/Menu/FPS installation incomplete. Retry on next Play.');
           } else {
             const pack = getCryonBuild(profile.version,profile.loader);
-            if (pack) report('Cryon HUD/Menu skipped. Fabric Loader '+pack.minLoader+' or newer required.');
+            if (pack) report('Cryon HUD/Menu/FPS skipped. Fabric Loader '+pack.minLoader+' or newer required.');
           }
           phase = "Downloading mods…";
           modProgress();
@@ -712,7 +714,7 @@ function registerLauncherHandlers() {
       }
       send('launcher:event',{type:'starter_progress',payload:{phase:'Preparing game…'}});
       if (bundledPack) {
-        const upgraded = await upgradeBundledCryonMods(appSettings,path.resolve(__dirname,'../assets/starter-mods/cryon'));
+        const upgraded = await upgradeBundledCryonMods(launchModSettings,path.resolve(__dirname,'../assets/starter-mods/cryon'));
         for (const result of upgraded) {
           if (result.status === 'updated') logLines.push(`Updated ${result.name}: ${result.filename}; backup: ${result.backup}`);
           if (result.status === 'failed') throw new Error(`Cryon mod update failed: ${result.name}: ${result.message}. Check the mods folder and upgrade backups.`);

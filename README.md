@@ -1,4 +1,4 @@
-# CRYON CLIENT 0.11.35 — Obsidian Edition
+# CRYON CLIENT 0.11.36 — Obsidian Edition
 
 > For automatic updates follow [AUTOUPDATE.md](AUTOUPDATE.md). Only the Publish auto-update workflow enables the signed updater. The Windows preview stays unsigned. Microsoft sign-in remains unavailable on Tauri.
 
@@ -6,7 +6,7 @@ An independent Windows x64 Minecraft Java launcher and local server manager. Ori
 
 ## Features
 - Minecraft Java profiles, Microsoft and offline accounts, Modrinth discovery, performance settings.
-- Cryon profile edition: 21 Fabric versions (1.20.5, 1.20.6, 1.21–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1) with matching CryonHUD 0.4.7 and CryonMenu 0.2.6 ESC pause menu previews.
+- Cryon profile edition: 21 Fabric versions (1.20.5, 1.20.6, 1.21–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1) with matching CryonHUD 0.4.9, CryonMenu 0.2.9 and CryonFPS 1.0.0.
 - One-time compatible starter mods on first Play for Fabric profiles; Stop Game, session timer, live overall download percentage and left-to-right Play button progress fill, and collapsible log console.
 - Offline account skin PNG storage (classic/slim), default Minecraft Steve, skin preview and optional CustomSkinLoader export.
 - Official version artwork where available; unknown versions use original CRYON artwork.

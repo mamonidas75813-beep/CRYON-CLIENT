@@ -49,9 +49,9 @@ test('Play retries only previously failed Modrinth projects',async t=>{
 });
 test('failed bundled copies recover once, removed files stay removed',async t=>{
  const s=await setup(t);s.loader='fabric';s.minecraftVersion='1.21.1';s.activeProfileId=s.profiles[1].id;
- assert.equal((await installBundledCryonMods(s,path.join(s.gameDirectory,'absent'))).failed,2);
+ assert.equal((await installBundledCryonMods(s,path.join(s.gameDirectory,'absent'))).failed,3);
  const assets=path.resolve('assets/starter-mods/cryon');
- const result=await installBundledCryonMods(s,assets,{retry:true});assert.equal(result.installed,2);
+ const result=await installBundledCryonMods(s,assets,{retry:true});assert.equal(result.installed,3);
  const file=path.join(getGameInstancePath(s),'mods',result.results[0].filename);
  await fs.unlink(file);
  assert.equal((await installBundledCryonMods(s,assets,{retry:true})).installed,0);
