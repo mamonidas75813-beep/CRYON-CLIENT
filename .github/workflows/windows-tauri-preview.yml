@@ -51,7 +51,7 @@ jobs:
           $mb = [math]::Round($info.Length / 1MB, 2)
           "Installer size: $mb MiB" | Tee-Object -FilePath tauri-preview-dist/BUILD-SIZE.txt
           "Installer size: $mb MiB" | Out-File -Append $env:GITHUB_STEP_SUMMARY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: CRYON-CLIENT-Windows-UNSIGNED
           path: tauri-preview-dist/
