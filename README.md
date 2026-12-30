@@ -1,4 +1,4 @@
-# CRYON CLIENT 0.11.33 — Obsidian Edition
+# CRYON CLIENT 0.11.35 — Obsidian Edition
 
 > For automatic updates follow [AUTOUPDATE.md](AUTOUPDATE.md). Only the Publish auto-update workflow enables the signed updater. The Windows preview stays unsigned. Microsoft sign-in remains unavailable on Tauri.
 

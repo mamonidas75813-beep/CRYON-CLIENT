@@ -37,3 +37,28 @@ export function createManagedLauncher(Launcher, { onStart=()=>{}, onExit=()=>{},
 export function redactGameArgs(args) {
   return args.map((arg,i)=>['--accessToken','--clientToken','--token','--session','--xuid'].includes(args[i-1])?'[redacted]':arg);
 }
+
+// A native confirmation can outlive its Java process. Never transfer a reply
+// to another game, even if a new launch has already replaced the old one.
+export function createStopHandler(current, confirm, onStopping) {
+  let pending = null;
+  return function requestStop(startedAt) {
+    const game = current();
+    const target = game.launcher;
+    const child = target?.child;
+    if (!startedAt || startedAt !== game.startedAt || !child || target.stopRequested ||
+        child.exitCode !== null || child.signalCode !== null) return Promise.resolve(false);
+    if (pending) return pending.target === target ? pending.reply : Promise.resolve(false);
+    const reply = Promise.resolve().then(async () => {
+      if (!await confirm()) return false;
+      const latest = current();
+      if (latest.launcher !== target || latest.startedAt !== startedAt || target.child !== child ||
+          target.stopRequested || child.exitCode !== null || child.signalCode !== null) return false;
+      if (!target.stop()) throw new Error('Could not stop Minecraft. Save and quit in the game.');
+      onStopping();
+      return true;
+    }).finally(() => { pending = null; });
+    pending = { target, reply };
+    return reply;
+  };
+}

@@ -342,6 +342,7 @@ function setModType(type) {
   const backupButton = $('#backup-mods'); if (backupButton) backupButton.hidden = type !== 'mod';
   const backupRow = $('.mod-backup-row'); if (backupRow) backupRow.hidden = type !== 'mod';
   updateProfileFromUI();
+  if (!$('#page-mods').classList.contains('active')) return;
   if (state.catalogView === 'installed') refreshMods(); else loadCatalog('');
 }
 async function refreshDatapackWorlds() {
@@ -404,7 +405,7 @@ function renderSearchResults(results) {
   for (const project of results) {
     const card = document.createElement('article'); card.className='mod-card natural-mod-card';
     const imageWrap=document.createElement('button'); imageWrap.className='natural-mod-art';imageWrap.type='button';imageWrap.setAttribute('aria-label','View '+project.title);
-    const image=document.createElement('img'); image.alt=''; if(project.icon_url) image.src=project.icon_url; else imageWrap.textContent=project.title.slice(0,1); image.onerror=()=>{image.remove();imageWrap.textContent=project.title.slice(0,1);};if(project.icon_url)imageWrap.append(image);
+    const image=document.createElement('img'); image.alt=''; image.loading='lazy'; image.decoding='async'; if(project.icon_url) image.src=project.icon_url; else imageWrap.textContent=project.title.slice(0,1); image.onerror=()=>{image.remove();imageWrap.textContent=project.title.slice(0,1);};if(project.icon_url)imageWrap.append(image);
     const info=document.createElement('div'); info.className='mod-info';
     const title=document.createElement('b'); title.textContent=project.title;
     const desc=document.createElement('p'); desc.textContent=project.description||'No description provided.';
@@ -1635,13 +1636,15 @@ async function initialize() {
     const initial = await api.getState();
     state.gameBusy = Boolean(initial.launcherRunning); wallpaper.sync();
     state.settings = initial.settings; state.account = initial.account; state.accounts = initial.accounts || [];
-    setText('#app-version', `v${initial.appVersion || '0.11.33'}`);
+    setText('#app-version', `v${initial.appVersion || '0.11.35'}`);
     state.performance = state.settings.performance || PRESETS.balanced;
     state.selectedPreset = state.settings.performancePreset || 'balanced';
     
     setText('#secure-status', initial.secureStorageAvailable ? 'OS-managed' : 'Unavailable (session only)');
     loadVersionArtwork();
-    const versions = await api.getVersions(); state.versions = versions.versions || [];
+    const freshVersions = api.getVersions().catch(() => null);
+    const cached = await api.getCachedVersions().catch(() => []);
+    state.versions = cached.length ? cached : [...new Set([...CRYON_VERSIONS,'1.20.4','1.19.4','1.16.5','1.12.2','1.8.9'])].map(id=>({id,type:'release'}));
     populateVersionSelect($('#server-version'), state.versions.find(item => item.type === 'release')?.id || '1.21.4');
     const activeProfile = state.settings.profiles.find(item => item.id === state.settings.activeProfileId) || state.settings.profiles[0];
     populateVersionSelect($('#version-select'), activeProfile?.version || state.settings.minecraftVersion);
@@ -1653,15 +1656,25 @@ async function initialize() {
     if (state.firstProfile) { setCreationEdition('cryon'); showPage('add-version'); }
     document.body.classList.add('boot-complete');
     setTimeout(()=>document.body.classList.remove('booting'),160);
-    await loadPartnerServers();
+    void loadPartnerServers().catch(()=>{});
     if (state.partnerPingTimer) clearInterval(state.partnerPingTimer);
     state.partnerPingTimer = setInterval(() => loadPartnerServers().catch(() => {}), 60000);
     refreshJavaRuntimeStatus().catch(error => setText('#java-detect-result', `Java detection unavailable: ${error.message}`));
     renderPerformance(); 
-    setText('#versions-source', versions.source === 'mojang' ? 'Mojang manifest' : 'Offline fallback list');
-    if (versions.warning) toast('Could not refresh game versions. Using offline fallback list.', 'warning');
+    setText('#versions-source', cached.length ? 'Cached releases' : 'Bundled releases');
+    freshVersions.then(result => {
+      if (!result?.versions?.length || result.source === 'offline-fallback') return;
+      state.versions = result.versions;
+      for (const id of ['#server-version','#version-select','#new-profile-version']) {
+        const select = $(id);
+        if (!state.profileSetup && select !== document.activeElement)
+          populateVersionSelect(select, select.value || state.versions[0].id);
+      }
+      if (!state.profileSetup && state.creationEdition !== 'cryon') renderVersionChoices();
+      setText('#versions-source', result.source === 'mojang' ? 'Mojang manifest' : 'Cached releases');
+    }).catch(error => console.warn('Version refresh failed',error.message));
     await refreshMods(); renderPerformance();
-    if(initial.launcherRunning && initial.gameStartedAt){state.gameBusy=true;state.gameRunning=true;$('#play-button').disabled=false;$('#play-button').classList.add('game-running');setText('#play-label','Stop Game');setText('.play-symbol','■');startGameClock(initial.gameStartedAt);}
+    if(initial.launcherRunning && initial.gameStartedAt){state.gameBusy=true;state.gameRunning=true;$('#play-button').disabled=false;$('#play-button').classList.add('game-running');setText('#play-label','Stop Game');setText('.play-symbol','■');startGameClock(initial.gameStartedAt);if(initial.gameStopping)markStopping();}
   } catch (error) { document.body.classList.remove('booting'); toast(`Launcher initialization: ${error.message}`, 'error'); }
 }
 function updateAccount(account) {
@@ -2113,18 +2126,43 @@ function setPlayProgress(label = '', percent = null) {
   } else button.removeAttribute('aria-label');
 }
 let gameClock = null;
+let activeRun = null;
+function markStopping(){
+  if (!activeRun) return;
+  activeRun.stopping = true;
+  setPlayProgress();
+  $('#play-button').disabled = true;
+  setText('#play-label','Stopping…');
+}
 function startGameClock(startedAt){
+  if (activeRun?.startedAt !== startedAt) activeRun = { startedAt, pending:false, stopping:false };
   clearInterval(gameClock);
   const tick=()=>{const seconds=Math.max(0,Math.floor((Date.now()-startedAt)/1000));const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60;setText('#game-timer',(h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'));};
   $('#game-timer').hidden=false;tick();gameClock=setInterval(tick,1000);
 }
 function finishGameUI(){
+  activeRun = null;
   launchDownload.reset();setPlayProgress();clearInterval(gameClock);gameClock=null;state.gameBusy=false;state.gameRunning=false;wallpaper.sync();
   $('#game-timer').hidden=true;$('#play-button').classList.remove('game-running');$('#play-button').disabled=!loaderCompatibility(state.settings?.minecraftVersion||'1.21.8',state.settings?.loader||'vanilla').ok;
   setText('#play-label','Play');setText('.play-symbol','▷');
 }
 $('#play-button').addEventListener('click', async () => {
-  if(state.gameRunning){try{await api.stopGame();}catch(e){toast(e.message,'error');}return;}
+  if(state.gameRunning){
+    const run = activeRun;
+    if (!run || run.pending || run.stopping) return;
+    run.pending = true;
+    $('#play-button').disabled = true;
+    try {
+      const accepted = await api.stopGame(run.startedAt);
+      if (activeRun === run && accepted) markStopping();
+    } catch(error) {
+      if (activeRun === run) toast(error.message,'error');
+    } finally {
+      run.pending = false;
+      if (activeRun === run && !run.stopping) $('#play-button').disabled = false;
+    }
+    return;
+  }
   if(!state.gameBusy&&state.settings)launchProfile(state.settings.activeProfileId);
 });
 
@@ -2139,6 +2177,7 @@ api.onLauncherStatus(status => {
     setText('.play-symbol', '◌');
   }
   if (status.state === 'starting') {
+    if (activeRun?.startedAt === status.startedAt && activeRun) return;
     setPlayProgress();
     state.gameBusy=true;state.gameRunning=true;$('#play-button').disabled=false;$('#play-button').classList.add('game-running');startGameClock(status.startedAt || Date.now());
     setText('#play-label', 'Stop Game');
@@ -2147,7 +2186,7 @@ api.onLauncherStatus(status => {
     setText('.play-symbol', '■');
     $('#progress-fill').style.width = '100%'; refreshActiveProfileFolderInfo();
   }
-  if(status.state==='stopping'){ setPlayProgress(); $('#play-button').disabled=true;setText('#play-label','Stopping…'); }
+  if(status.state==='stopping') markStopping();
   if (status.state === 'closed' || status.state === 'error') {
     finishGameUI();
     setText('#play-label', 'Play'); setText('.play-symbol', '▷');
@@ -2442,7 +2481,9 @@ function legacyCoverForVersion(version) {
   const minor = Number(match[1]);
   return minor >= 0 && minor <= 12 ? '../../assets/legacy-covers/1.' + Math.max(1, minor) + '.jpg' : null;
 }
+const failedArt = new Map();
 function applyVersionArt(img) {
+  img.decoding = 'async';
   const version=img.dataset.versionArt || '';
   const parent=img.parentElement;
   const premium=parent?.classList.contains('premium-version-cover');
@@ -2463,23 +2504,19 @@ function applyVersionArt(img) {
   const bundled=['1.21.1','1.21.8','1.21.11'];
   const artUrl=v=>bundled.includes(v)?'../../assets/version-artwork/'+v+'.jpg':versionArtwork[v];
   const family=version.split('.').slice(0,2).join('.');
-  const alternatives=[...new Set([...bundled,...Object.keys(versionArtwork)])].filter(v=>v!==version&&v.split('.').slice(0,2).join('.')===family&&/^\d+\.\d+(?:\.\d+)?$/.test(v));
-  const related=alternatives.find(v=>bundled.includes(v))||alternatives[0];
+  const patch=v=>Number(v.split('.')[2]||0);
+  const related=bundled.filter(v=>v!==version && v.split('.').slice(0,2).join('.')===family)
+    .sort((a,b)=>Math.abs(patch(a)-patch(version))-Math.abs(patch(b)-patch(version)))[0];
   const sources=[version,related].filter(Boolean);
-  if(premium) {
-    const patch=v=>Number(v.split('.')[2]||0);
-    alternatives.sort((a,b)=>Math.abs(patch(a)-patch(version))-Math.abs(patch(b)-patch(version)));
-    sources.splice(1,sources.length-1,...alternatives.filter(v=>artUrl(v)));
-  }
   let i=0;
   const current=()=>img.dataset.versionArt===version;
-  const fallback=()=>{if(!current())return;img.hidden=true;parent?.classList.remove('has-official-art');if(premium){parent.dataset.artSource='CRYON artwork';parent.dataset.relatedArt='';}};
+  const fallback=()=>{if(!current())return;img.hidden=true;img.onerror=null;img.removeAttribute('src');parent?.classList.remove('has-official-art');if(premium){parent.dataset.artSource='CRYON artwork';parent.dataset.relatedArt='';}};
   const display=()=>{
     if(!current())return;
     const v=sources[i++],url=artUrl(v);
-    if(!url){if(i<sources.length)return display();fallback();return;}
+    if(!url || failedArt.get(url)>Date.now()){if(i<sources.length)return display();fallback();return;}
     img.onload=()=>{if(!current())return;img.hidden=false;parent?.classList.add('has-official-art');img.title=v===version?'Official Minecraft '+version+' artwork':'Related Minecraft '+v+' artwork';if(parent){parent.dataset.relatedArt=v===version?'':v;if(premium)parent.dataset.artSource=v===version?'Official artwork':'Related '+v+' artwork';}};
-    img.onerror=()=>{if(!current())return;if(i<sources.length)display();else fallback();};
+    img.onerror=()=>{if(!current())return;failedArt.set(url,Date.now()+60000);if(i<sources.length)display();else fallback();};
     if(img.getAttribute('src')!==url)img.src=url;else if(img.complete&&img.naturalWidth)img.onload();else if(img.complete)img.onerror();
   };display();
 }

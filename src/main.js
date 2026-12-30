@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import os from 'node:os';
 import net from 'node:net';
 import { resolveSrv } from 'node:dns/promises';
-import { createManagedLauncher, redactGameArgs } from '../modules/launcher/game-process.js';
+import { createManagedLauncher, redactGameArgs, createStopHandler } from '../modules/launcher/game-process.js';
 import { validateLaunchRequest } from '../modules/launcher/compatibility.js';
 import { getDefaultGameDirectoryParent, getGameDirectoryParent, getGameInstancePath, getProfileRuntimePaths, getLegacyGameDirectoryParents, isLegacyGameDirectoryParent, normalizeEmlRootName, getActiveProfile } from '../modules/launcher/paths.js';
 import { hasInstalledProfileVersion } from '../modules/launcher/profile-layout.js';
@@ -356,7 +356,15 @@ function registerBasicHandlers() {
     mainWindow.setTitleBarOverlay({ color: '#00000000', symbolColor: theme === 'light' ? '#333333' : '#f1f1f1', height: 44 });
     return true;
   });
-  ipcMain.handle('app:get-state', async () => ({ settings: appSettings, account: accountSummary(), accounts: publicAccounts(), launcherRunning, gameStartedAt, platform: process.platform, appVersion: app.getVersion(), appDataPath: app.getPath('appData'), secureStorageAvailable: secureStorageAvailable() }));
+  ipcMain.handle('app:get-state', async () => ({ settings: appSettings, account: accountSummary(), accounts: publicAccounts(), launcherRunning, gameStartedAt, gameStopping: Boolean(managedGame?.stopRequested), platform: process.platform, appVersion: app.getVersion(), appDataPath: app.getPath('appData'), secureStorageAvailable: secureStorageAvailable() }));
+  ipcMain.handle('app:cached-versions', async () => {
+    try {
+      const cached=JSON.parse(await fs.readFile(VERSION_CACHE_FILE(),'utf8'));
+      const versions=cached.versions.filter(v=>v?.type==='release' && /^\d+\.\d+(?:\.\d+)?$/.test(v.id));
+      if(versions.length)return versions;
+    } catch { /* first startup */ }
+    return [];
+  });
   ipcMain.handle('app:get-versions', async () => {
     if (versionManifestCache && Date.now() - versionManifestCache.time < 10 * 60 * 1000) return { versions: versionManifestCache.versions, latest: versionManifestCache.latest, source: 'network-cache' };
     try {
@@ -827,15 +835,18 @@ function registerLauncherHandlers() {
     }
     } finally { managedGame = null; launcherRunning = false; gameStartedAt = null; }
   });
-  ipcMain.handle('launcher:stop', async () => {
-    if (!managedGame?.child) throw new Error('Minecraft is not running.');
-    const target = managedGame;
-    const response = await dialog.showMessageBox(mainWindow, { type: 'warning', buttons: ['Stop Minecraft', 'Cancel'], defaultId: 1, cancelId: 1, message: 'Stop Minecraft? Unsaved world changes may be lost.' });
-    if (response.response !== 0) return false;
-    if (managedGame !== target || !target.stop()) throw new Error('Minecraft has already exited or is stopping.');
-    send('launcher:status', { state: 'stopping', message: 'Stopping Minecraft…' });
-    return true;
-  });
+  const stopGame = createStopHandler(
+    () => ({ launcher: managedGame, startedAt: gameStartedAt }),
+    async () => {
+      const result = await dialog.showMessageBox(mainWindow, {
+        type: 'warning', buttons: ['Stop Minecraft', 'Cancel'], defaultId: 1, cancelId: 1,
+        message: 'Stop Minecraft? Unsaved world changes may be lost.'
+      });
+      return result.response === 0;
+    },
+    () => send('launcher:status', { state: 'stopping', message: 'Stopping Minecraft…' })
+  );
+  ipcMain.handle('launcher:stop', (_event, startedAt) => stopGame(startedAt));
 }
 async function writeLaunchLog(profile, lines, exitCode, error = '') {
   await ensureDir(LOG_DIR());
@@ -1517,7 +1528,7 @@ app.whenReady().then(async () => {
   await registerUpdateHandlers();
   await createWindow();
   app.on('activate', async () => { if (BrowserWindow.getAllWindows().length === 0) await createWindow(); });
-}).catch(error => { console.error('[CRYON CLIENT] Startup failed:', error); app.quit(); });
+}).catch(error => { console.error('[CRYON CLIENT] Startup failed:', error); app.startupFailure?.(error); app.quit(); });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
 let finalQuitAfterServerShutdown = false;
 app.on('before-quit', event => {

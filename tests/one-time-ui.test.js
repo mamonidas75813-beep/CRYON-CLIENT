@@ -17,7 +17,7 @@ test('Store is disabled, and the Play console opens on request',()=>{
  assert.match(home,/id="play-button"[\s\S]*?id="home-console-button"/);
  assert.doesNotMatch(home,/id="launch-progress"|id="natural-home-loader"/);
  assert.match(html,/<dialog class="cryon-ui-dialog" id="game-console"[\s\S]*?id="launch-progress" hidden/);
- assert.match(renderer,/api\.stopGame\(\)/);
+ assert.match(renderer,/api\.stopGame\(run\.startedAt\)/);
  assert.match(css,/#server-workspace\[hidden\]/);
 });
 test('legacy nature covers and loader icon files are bundled',async()=>{

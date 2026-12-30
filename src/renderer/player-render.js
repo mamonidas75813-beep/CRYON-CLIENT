@@ -47,7 +47,7 @@ export function drawPlayer(canvas,image,variant='classic') {
     const wrapper=canvas.parentElement;const buttons=document.createElement('div');buttons.className='skin-view-actions';
     const walk=document.createElement('button');walk.type='button';walk.textContent='Walk';walk.addEventListener('click',()=>{view.walk=!view.walk;walk.textContent=view.walk?'Idle':'Walk';});
     const reset=document.createElement('button');reset.type='button';reset.textContent='Reset view';reset.addEventListener('click',()=>{view.yaw=-.38;view.pitch=-.12;view.zoom=1;});buttons.append(walk,reset);wrapper.append(buttons);
-    const animate=now=>{if(!canvas.isConnected)return;requestAnimationFrame(animate);const visible=!document.hidden&&!canvas.hidden&&canvas.getClientRects().length>0;buttons.hidden=!visible;if(!visible||now-view.last<33)return;view.last=now;view.time=now/1000;paintPlayer(canvas,view.image,view.variant,view);};
+    const animate=now=>{if(!canvas.isConnected)return;requestAnimationFrame(animate);if(now-view.last<(view.drag?16:view.walk?33:80))return;view.last=now;const visible=!document.hidden&&!canvas.hidden&&canvas.getClientRects().length>0;buttons.hidden=!visible;if(!visible)return;view.time=now/1000;paintPlayer(canvas,view.image,view.variant,view);};
     requestAnimationFrame(animate);
   }
   view.image=image;view.variant=variant;paintPlayer(canvas,image,variant,view);

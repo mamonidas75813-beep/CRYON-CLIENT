@@ -1,3 +1,5 @@
+import { pipeline } from 'node:stream/promises';
+import { writeFileSync, mkdirSync } from 'node:fs';
 // Windows-only compatibility host. No Electron or browser engine is loaded here.
 import { createInterface } from 'node:readline';
 import { TauriAdapter } from '../modules/updates/tauri-adapter.js';
@@ -14,10 +16,10 @@ import { Readable } from 'node:stream';
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataRoot = path.join(process.env.APPDATA || os.homedir(), 'Cryon-Tauri-Preview');
-const port = Number(process.env.CRYON_TAURI_PORT || 43827);
+let port = Number(process.env.CRYON_TAURI_PORT || 43827);
 const token = process.env.CRYON_TAURI_TOKEN || crypto.randomBytes(32).toString('hex');
 if(!/^[a-f0-9]{64}$/.test(token)||!Number.isInteger(port)||port<1024||port>65535)throw new Error('Invalid private host configuration');
-const origin = 'http://127.0.0.1:'+port;
+let origin = 'http://127.0.0.1:'+port;
 const prefix = '/'+token+'/';
 const handlers = new Map(), mediaHandlers = new Map(), clients = new Set();
 const rootPaths = { appData:path.join(dataRoot,'instances'), userData:path.join(dataRoot,'state') };
@@ -37,6 +39,15 @@ export const protocol={registerSchemesAsPrivileged(){},handle(scheme,fn){mediaHa
 export const app=Object.assign(new EventEmitter(),{
   nativeUpdater,
   updateSafe(){return activeCalls===0;},
+  startupFailure(error){
+    const code = String(error?.code||error?.name||'unknown').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);
+    const message = String(error?.message||'Startup failed').replaceAll(token,'[redacted]').replace(/[\r\n]/g,' ').slice(0,400);
+    try {
+      mkdirSync(dataRoot,{recursive:true});
+      writeFileSync(path.join(dataRoot,'startup.log'),new Date().toISOString()+' '+code+' '+message+'\n',{mode:0o600});
+    }catch{}
+    control('startup-error',{code});
+  },
   closeDesktop(){control("window",{action:"exit"});},
   isPackaged:false,setName(){},getPath(name){if(!rootPaths[name])throw Error('Unknown app path');return rootPaths[name];},getVersion(){return pkg.version;},getAppPath(){return ROOT;},
   whenReady:async()=>{await Promise.all(Object.values(rootPaths).map(p=>fs.mkdir(p,{recursive:true})));},
@@ -118,20 +129,47 @@ async function requestHandler(req,res){
   if(!match)return json(res,404,{error:'Not found'});
   const scheme='cryon-'+match[1],handler=mediaHandlers.get(scheme);if(!handler)return json(res,404,{error:'Not found'});
   const result=await handler(new Request(scheme+'://media/'+match[2],{method:req.method,headers:req.headers.range?{range:req.headers.range}:{}}));
-  res.writeHead(result.status,Object.fromEntries(result.headers));if(!result.body)return res.end();Readable.fromWeb(result.body).pipe(res);return;
+  res.writeHead(result.status,Object.fromEntries(result.headers));if(!result.body)return res.end();try { await pipeline(Readable.fromWeb(result.body),res); }
+  catch(error){ if(!res.destroyed)res.destroy(error); }
+  return;
  }
  if(!/^[A-Za-z0-9_./ -]+$/.test(pathname)||pathname.split('/').some(p=>p==='..'||p==='.'||!p))return json(res,404,{error:'Not found'});
  const allowed=pathname.startsWith('src/renderer/')||pathname.startsWith('assets/')||allowedRendererModules.has(pathname);
  const mime=MIME[path.extname(pathname).toLowerCase()];if(!allowed||!mime)return json(res,404,{error:'Not found'});
  const file=path.join(ROOT,pathname),stat=await fs.stat(file).catch(()=>null);if(!stat?.isFile())return json(res,404,{error:'Not found'});
- res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store','Content-Length':stat.size});if(req.method==='HEAD')return res.end();res.end(await fs.readFile(file));
+ const cache=pathname.startsWith('assets/')?'private, max-age=86400, immutable':'no-store';
+ const data=req.method==='HEAD'?null:await fs.readFile(file);
+ res.writeHead(200,{'Content-Type':mime,'Cache-Control':cache,'Content-Length':stat.size});
+ res.end(data);
 }
 export class BrowserWindow extends EventEmitter{
  constructor(){super();windowInstance=this;this.webContents=Object.assign(new EventEmitter(),{setWindowOpenHandler(){},openDevTools(){},send(channel,payload){const event='data: '+JSON.stringify({channel,payload:rewrite(payload)})+'\n\n';for(const c of clients){if(c.writableLength>2*1024*1024){c.end();clients.delete(c);}else c.write(event);}}});}
  static getAllWindows(){return windowInstance?[windowInstance]:[];}
  isDestroyed(){return false;} isFocused(){return focused;} isMinimized(){return false;}setTitleBarOverlay(){}
  show(){control('window',{action:'show'});}hide(){control('window',{action:'hide'});}focus(){control('window',{action:'focus'});}
- async loadFile(){server=http.createServer((req,res)=>requestHandler(req,res).catch(e=>{if(!res.headersSent)json(res,500,{error:String(e.message||e).slice(0,1000)});else res.destroy();}));server.requestTimeout=0;await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});control('ready',{url:origin+prefix+'src/renderer/index.html'});}
+ async loadFile(){
+  server=http.createServer((req,res)=>requestHandler(req,res).catch(e=>{
+    if(res.destroyed)return;
+    if(!res.headersSent)json(res,500,{error:String(e.message||e).slice(0,1000)});
+    else res.destroy();
+  }));
+  server.requestTimeout=0;
+  const bind=number=>new Promise((resolve,reject)=>{
+    function failed(error){server.off('listening',listening);reject(error);}
+    function listening(){server.off('error',failed);resolve();}
+    server.once('error',failed);
+    server.once('listening',listening);
+    server.listen(number,'127.0.0.1');
+  });
+  try{await bind(port);}
+  catch(error){
+    if(!['EADDRINUSE','EACCES'].includes(error.code))throw error;
+    await bind(0);
+  }
+  port=server.address().port;
+  origin='http://127.0.0.1:'+port;
+  control('ready',{port,url:origin+prefix+'src/renderer/index.html'});
+ }
 }
 const commands=createInterface({input:process.stdin,crlfDelay:Infinity});
 commands.on('line',line=>{

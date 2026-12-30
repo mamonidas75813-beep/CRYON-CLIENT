@@ -93,7 +93,7 @@ export class GlobalPartnerStore {
   }
   async imageBytes(filename) {
     if (!filename || !/^[a-zA-Z0-9_-]+\.png$/i.test(filename) || !this.partners.some(p => p.logo === filename || p.icon === filename || p.banner === filename)) return null;
-    if (this.activeRemote && this.seedImages?.has(filename) && !this.networkOk) {
+    if (this.activeRemote && this.seedImages?.has(filename)) {
       const bytes = await fs.readFile(path.join(this.bundledAssets,filename)).catch(()=>null);
       if(bytes && bytes.length <= IMAGE_LIMIT && validPng(bytes))return bytes;
     }
@@ -127,7 +127,7 @@ export class GlobalPartnerStore {
       }catch{return null;}
     };
     const cached=await inspect();if(cached)return cached;
-    if(this.activeRemote && this.seedImages?.has(filename) && !this.networkOk)return inspect(path.join(this.bundledAssets,filename));
+    if(this.activeRemote && this.seedImages?.has(filename))return inspect(path.join(this.bundledAssets,filename));
     if(!this.activeRemote||!this.networkOk)return null;
     if(this.bannerJobs.has(filename))return this.bannerJobs.get(filename);
     const job=(async()=>{
